@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -20,7 +20,7 @@ namespace QuanLyBanQuanAo.GUI
         private readonly DataProcesser db = new DataProcesser();
         private readonly Dictionary<string, Image> cacheAnh = new Dictionary<string, Image>();
 
-        private Panel theChon;
+        private ProductCard theChon;
         private DataRow dongChon;
         private int phienBanDaNap = -1;
         private bool dangKhoiTao = true;
@@ -130,10 +130,10 @@ namespace QuanLyBanQuanAo.GUI
             }
             theChon = null;
             dongChon = null;
-            Panel khoiPhuc = null;
+            ProductCard khoiPhuc = null;
             foreach (DataRow r in dt.Rows)
             {
-                Panel the = TaoThe(r);
+                ProductCard the = TaoThe(r);
                 flow.Controls.Add(the);
                 if (maChon != null && Convert.ToString(r["MaQuanAo"]) == maChon) khoiPhuc = the;
             }
@@ -156,59 +156,19 @@ namespace QuanLyBanQuanAo.GUI
             return img;
         }
 
-        private Panel TaoThe(DataRow r)
+        private ProductCard TaoThe(DataRow r)
         {
-            Panel p = new Panel();
-            p.Width = 200; p.Height = 296;
-            p.Margin = new Padding(8);
-            p.BackColor = Color.White;
-            p.BorderStyle = BorderStyle.FixedSingle;
-            p.Cursor = Cursors.Hand;
-            p.Tag = r;
-
-            PictureBox pic = new PictureBox();
-            pic.Left = 9; pic.Top = 8; pic.Width = 180; pic.Height = 170;
-            pic.SizeMode = PictureBoxSizeMode.Zoom;
-            pic.Image = LayAnh(Convert.ToString(r["Anh"]));
-            p.Controls.Add(pic);
-
-            Label ten = new Label();
-            ten.Text = Convert.ToString(r["TenQuanAo"]);
-            ten.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-            ten.Left = 8; ten.Top = 182; ten.Width = 182; ten.Height = 38;
-            p.Controls.Add(ten);
-
-            Label gia = new Label();
-            gia.Text = Convert.ToDouble(r["DonGiaBan"]).ToString("N0") + " đ";
-            gia.Font = new Font("Segoe UI", 11, FontStyle.Bold);
-            gia.ForeColor = Theme.PrimaryDark;
-            gia.Left = 8; gia.Top = 222; gia.Width = 182; gia.Height = 22;
-            p.Controls.Add(gia);
-
-            Label phu = new Label();
-            phu.Text = "Size " + Convert.ToString(r["KichCo"]) + "  |  " + Convert.ToString(r["MauSac"]);
-            phu.Left = 8; phu.Top = 246; phu.Width = 182; phu.Height = 20;
-            p.Controls.Add(phu);
-
-            int ton = Convert.ToInt32(r["SoLuong"]);
-            Label kho = new Label();
-            kho.Left = 8; kho.Top = 268; kho.Width = 182; kho.Height = 20;
-            if (ton <= 5) { kho.Text = "Chỉ còn " + ton + " sản phẩm"; kho.ForeColor = Theme.Warning; }
-            else { kho.Text = "Còn " + ton + " sản phẩm"; kho.ForeColor = Theme.Muted; }
-            p.Controls.Add(kho);
-
-            EventHandler chon = delegate { ChonThe(p); };
-            p.Click += chon;
-            foreach (Control c in p.Controls) { c.Click += chon; c.Cursor = Cursors.Hand; }
-            return p;
+            ProductCard the = new ProductCard(r, LayAnh(Convert.ToString(r["Anh"])));
+            the.Click += delegate { ChonThe(the); };
+            return the;
         }
 
-        private void ChonThe(Panel p)
+        private void ChonThe(ProductCard p)
         {
-            if (theChon != null && !theChon.IsDisposed) theChon.BackColor = Color.White;
+            if (theChon != null && !theChon.IsDisposed) theChon.Chon = false;
             theChon = p;
-            p.BackColor = Theme.RowSelect;
-            HienChiTiet((DataRow)p.Tag);
+            p.Chon = true;
+            HienChiTiet(p.Row);
         }
 
         // ================================================================ chi tiết + giỏ hàng

@@ -151,6 +151,9 @@
     <Compile Include="GUI\frmThanhToanChuyenKhoan.Designer.cs">
       <DependentUpon>frmThanhToanChuyenKhoan.cs</DependentUpon>
     </Compile>
+    <Compile Include="GUI\ProductCard.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="GUI\Theme.cs" />
     <Compile Include="GUI\UI.cs" />
     <Compile Include="Program.cs" />

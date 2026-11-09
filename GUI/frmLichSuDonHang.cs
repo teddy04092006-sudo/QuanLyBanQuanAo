@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using QuanLyBanQuanAo.BLL;
 using QuanLyBanQuanAo.DAL;
@@ -16,6 +18,10 @@ namespace QuanLyBanQuanAo.GUI
     {
         private readonly DataProcesser db = new DataProcesser();
         private readonly Function func = new Function();
+
+        private readonly Dictionary<string, Image> cacheAnhNho = new Dictionary<string, Image>();
+        private const int KICH_THUOC_ANH = 54;     // ảnh đại diện trước mỗi dòng sản phẩm
+        private const string COT_ANH = "colAnh";
 
         private Label lblTieuDe, lblKetQua, lblInfo, lblTong;
         private GroupBox gb;
@@ -37,6 +43,11 @@ namespace QuanLyBanQuanAo.GUI
             Theme.Apply(this);
             this.SizeChanged += delegate { BoCuc(); };
             this.Load += frmLichSuDonHang_Load;
+            this.FormClosed += delegate
+            {
+                foreach (Image img in cacheAnhNho.Values) if (img != null) img.Dispose();
+                cacheAnhNho.Clear();
+            };
         }
 
         // ---------------------------------------------------------------- giao diện
@@ -84,7 +95,8 @@ namespace QuanLyBanQuanAo.GUI
             Controls.Add(lblInfo);
 
             lblTong = new Label();
-            lblTong.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblTong.Font = new Font("Segoe UI", 11.5f, FontStyle.Bold);
+            lblTong.ForeColor = Theme.PrimaryDark;
             lblTong.UseMnemonic = false;
             Controls.Add(lblTong);
 
@@ -92,6 +104,8 @@ namespace QuanLyBanQuanAo.GUI
             dgvDon.Anchor = AnchorStyles.Top | AnchorStyles.Left;   // vị trí/kích thước do BoCuc() đặt
             dgvCT = UI.Grid(this, 0, 0, 100, 100);
             dgvCT.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            dgvDon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dgvCT.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
 
             btnDong = UI.Btn(this, "Đóng", 0, 0, 100, delegate { this.Close(); });
         }
@@ -168,9 +182,14 @@ namespace QuanLyBanQuanAo.GUI
             foreach (DataGridViewRow r in dgvDon.Rows)
             {
                 string t = Convert.ToString(r.Cells[C_TT].Value);
-                if (t == "Chờ xác nhận") r.DefaultCellStyle.BackColor = Theme.RowCho;
-                else if (t == "Đã hủy") r.DefaultCellStyle.ForeColor = Theme.Muted;
-                else if (t == "Đã thanh toán") daMua += Convert.ToDouble(r.Cells[C_TIEN].Value);
+                r.Height = 40;
+                DataGridViewCell oTT = r.Cells[C_TT];
+                oTT.Style.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+                r.Cells[C_MA].Style.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+                r.Cells[C_TIEN].Style.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+                if (t == "Chờ xác nhận") { r.DefaultCellStyle.BackColor = Theme.RowCho; oTT.Style.ForeColor = Theme.Warning; }
+                else if (t == "Đã hủy") { r.DefaultCellStyle.ForeColor = Theme.Muted; oTT.Style.ForeColor = Theme.Danger; }
+                else if (t == "Đã thanh toán") { daMua += Convert.ToDouble(r.Cells[C_TIEN].Value); oTT.Style.ForeColor = Theme.Success; }
             }
 
             if (dt.Rows.Count == 0)
@@ -194,18 +213,25 @@ namespace QuanLyBanQuanAo.GUI
             if (r == null || dgvDon.Rows.Count == 0 || r.Cells.Count <= C_TEN)
             {
                 dgvCT.DataSource = null;
+                XoaCotAnh();
                 lblInfo.Text = "";
                 lblTong.Text = "";
                 return;
             }
 
             string ma = Convert.ToString(r.Cells[C_MA].Value);
+            XoaCotAnh();
             dgvCT.DataSource = db.DocBang(
-                "SELECT ct.MaQuanAo, qa.TenQuanAo, qa.KichCo, qa.MauSac, ct.SoLuong, ct.DonGia, ct.GiamGia, ct.ThanhTien " +
+                "SELECT ct.MaQuanAo, qa.TenQuanAo, qa.KichCo, qa.MauSac, ct.SoLuong, ct.DonGia, ct.GiamGia, ct.ThanhTien, qa.Anh " +
                 "FROM tblChiTietHDBan ct INNER JOIN tblQuanAo qa ON ct.MaQuanAo = qa.MaQuanAo WHERE ct.MaHDBan = @m",
                 DataProcesser.P("@m", ma));
             UI.Headers(dgvCT, "Mã hàng", "Tên quần áo", "Size", "Màu", "Số lượng", "Đơn giá", "Giảm giá %", "Thành tiền");
             UI.Format(dgvCT, "N0", 5, 7);
+            if (dgvCT.Columns.Contains("Anh")) dgvCT.Columns["Anh"].Visible = false;
+            dgvCT.Columns[1].DefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            dgvCT.Columns[7].DefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            dgvCT.Columns[7].DefaultCellStyle.ForeColor = Theme.PrimaryDark;
+            ThemCotAnh();
 
             string tt = Convert.ToString(r.Cells[C_TT].Value);
             string gc = Convert.ToString(r.Cells[C_GHICHU].Value);
@@ -217,6 +243,65 @@ namespace QuanLyBanQuanAo.GUI
 
             double tong = Convert.ToDouble(r.Cells[C_TIEN].Value);
             lblTong.Text = "Tổng tiền: " + tong.ToString("N0") + " VNĐ  -  " + func.DocSoThanhChu((long)Math.Round(tong));
+        }
+
+        // ---------------------------------------------------------------- ảnh đại diện sản phẩm
+        private void XoaCotAnh()
+        {
+            if (dgvCT.Columns.Contains(COT_ANH)) dgvCT.Columns.Remove(COT_ANH);
+        }
+
+        /// <summary>Thêm cột ảnh nhỏ ở đầu lưới chi tiết và nạp ảnh theo cột Anh của từng dòng.</summary>
+        private void ThemCotAnh()
+        {
+            DataGridViewImageColumn col = new DataGridViewImageColumn();
+            col.Name = COT_ANH;
+            col.HeaderText = "Ảnh";
+            col.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            col.DefaultCellStyle.NullValue = null;
+            col.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            col.Width = KICH_THUOC_ANH + 24;
+            col.Resizable = DataGridViewTriState.False;
+            dgvCT.Columns.Insert(0, col);
+
+            foreach (DataGridViewRow r in dgvCT.Rows)
+            {
+                r.Height = KICH_THUOC_ANH + 10;
+                r.Cells[COT_ANH].Value = LayAnhNho(Convert.ToString(r.Cells["Anh"].Value));
+            }
+        }
+
+        private Image LayAnhNho(string tenFile)
+        {
+            if (string.IsNullOrEmpty(tenFile)) return null;
+            Image kq;
+            if (cacheAnhNho.TryGetValue(tenFile, out kq)) return kq;
+
+            kq = null;
+            try
+            {
+                string duongDan = Path.Combine(Application.StartupPath, "Images", "QuanAo", tenFile);
+                using (Image goc = Function.LayAnhKhongKhoaFile(duongDan))
+                {
+                    if (goc != null)
+                    {
+                        int o = KICH_THUOC_ANH;
+                        Bitmap bm = new Bitmap(o, o);
+                        using (Graphics g = Graphics.FromImage(bm))
+                        {
+                            g.Clear(Color.White);
+                            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                            float tl = Math.Min(o / (float)goc.Width, o / (float)goc.Height);
+                            int w = (int)(goc.Width * tl), h = (int)(goc.Height * tl);
+                            g.DrawImage(goc, (o - w) / 2, (o - h) / 2, w, h);
+                        }
+                        kq = bm;
+                    }
+                }
+            }
+            catch { kq = null; }
+            cacheAnhNho[tenFile] = kq;
+            return kq;
         }
     }
 }

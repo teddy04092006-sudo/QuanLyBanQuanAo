@@ -1,15 +1,15 @@
-using QuanLyBanQuanAo.BLL;
+﻿using QuanLyBanQuanAo.BLL;
 using QuanLyBanQuanAo.DAL;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.IO;
 
 namespace QuanLyBanQuanAo.GUI
 {
@@ -27,12 +27,16 @@ namespace QuanLyBanQuanAo.GUI
             InitializeComponent();
             this.dgvSanPham.CellClick += new DataGridViewCellEventHandler(this.dgvSanPham_CellClick);
             ThemBannerVaUuDai();
+            pnlNoiDung.AutoScrollMinSize = new Size(1050, 620);        // nhỏ hơn mức này mới hiện thanh cuộn
+            pnlNoiDung.SizeChanged += delegate { BoCucNoiDung(); };    // nội dung tự giãn theo chiều rộng form
             Theme.Apply(this);
         }
+
         private void frmDatHang_Load(object sender, EventArgs e)
         {
             func.TaoTuDong200AnhSanPham();
             picXemTruoc.SizeMode = PictureBoxSizeMode.Zoom;
+            BoCucNoiDung();
 
             // Load danh mục loại thời trang để người mua lọc sản phẩm
             func.FillCombo("SELECT MaLoai, TenLoai FROM tblLoaiThoiTrang", cboLocLoaiThoiTrang, "MaLoai", "TenLoai");
@@ -43,7 +47,7 @@ namespace QuanLyBanQuanAo.GUI
             {
                 dtGioHang.Columns.Add("MaQuanAo", typeof(string));
                 dtGioHang.Columns.Add("TenQuanAo", typeof(string));
-                dtGioHang.Columns.Add("KichCo", typeof(string));
+                dtGioHang.Columns.Add("KichSize", typeof(string));
                 dtGioHang.Columns.Add("MauSac", typeof(string));
                 dtGioHang.Columns.Add("SoLuong", typeof(int));
                 dtGioHang.Columns.Add("DonGia", typeof(double));
@@ -55,7 +59,10 @@ namespace QuanLyBanQuanAo.GUI
             TaoNutXoaGioHang();
             CapNhatTongTien();                                  // giỏ có thể đã có hàng từ form xem sản phẩm
             this.Activated += delegate { CapNhatTongTien(); };  // quay lại form này thì cập nhật lại tổng tiền
+            pnlNoiDung.AutoScrollPosition = new Point(0, 0);   // Ép thanh cuộn panel về đỉnh trên cùng
+            txtDienThoai.Focus();
         }
+
         private void LoadSanPham(string maLoai)
         {
             string sql = @"SELECT qa.MaQuanAo, qa.TenQuanAo, l.TenLoai, cl.TenChatLieu, 
@@ -74,6 +81,7 @@ namespace QuanLyBanQuanAo.GUI
             dgvSanPham.Columns["Anh"].Visible = false;
             dgvSanPham.Columns["GhiChu"].Visible = false;
         }
+
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cboLocLoaiThoiTrang.SelectedValue != null && cboLocLoaiThoiTrang.SelectedIndex != -1)
@@ -145,6 +153,7 @@ namespace QuanLyBanQuanAo.GUI
             if (e.RowIndex < 0) return;
             HienThiXemTruocSanPham();
         }
+
         private void txtDienThoai_Leave(object sender, EventArgs e)
         {
             string sdt = txtDienThoai.Text.Trim();
@@ -159,6 +168,7 @@ namespace QuanLyBanQuanAo.GUI
             }
             CapNhatUuDai();
         }
+
         private void btnThemVaoGio_Click(object sender, EventArgs e)
         {
             if (dgvSanPham.CurrentRow == null)
@@ -204,9 +214,8 @@ namespace QuanLyBanQuanAo.GUI
 
             CapNhatTongTien();
         }
+
         // ---------------- Xóa sản phẩm khỏi giỏ hàng (nút tạo bằng code, nằm dưới bảng giỏ hàng)
-
-
         private void TaoNutXoaGioHang()
         {
             // nhấn phím Delete trên bảng giỏ hàng cũng xóa dòng đang chọn
@@ -264,6 +273,32 @@ namespace QuanLyBanQuanAo.GUI
                     : "";
         }
 
+        /// <summary>
+        /// Căn lại các khung theo kích thước form: cột trái cố định tỉ lệ, cột phải giãn hết phần còn lại.
+        /// Sử dụng Math.Max để đảm bảo không bị méo giao diện khi form nhỏ hơn AutoScrollMinSize.
+        /// </summary>
+        private void BoCucNoiDung()
+        {
+            if (pnlNoiDung == null) return;
+            int le = 16, gap = 16, top = 8, bot = 12;
+            int W = Math.Max(1050, pnlNoiDung.ClientSize.Width);
+            int H = Math.Max(620, pnlNoiDung.ClientSize.Height);
+
+            int cotTrai = Math.Max(400, Math.Min(480, W * 30 / 100));
+            int xPhai = le + cotTrai + gap;
+            int rongPhai = W - xPhai - le;
+
+            grpKhach.SetBounds(le, top, cotTrai, 270);
+            int yXT = top + 270 + 8;
+            grpXemTruoc.SetBounds(le, yXT, cotTrai, H - yXT - bot);
+
+            int avail = H - top - bot - gap;
+            int caoSP = Math.Max(240, avail * 37 / 100);
+            int caoGio = avail - caoSP;
+            grpSanPham.SetBounds(xPhai, top, rongPhai, caoSP);
+            grpGioHang.SetBounds(xPhai, top + caoSP + gap, rongPhai, caoGio);
+        }
+
         // ---------------- Ưu đãi khách hàng thân thiết
         /// <summary>Thêm banner trên đầu form (đẩy các control sẵn có xuống) và dòng hiển thị số tiền được giảm.</summary>
         private void ThemBannerVaUuDai()
@@ -281,7 +316,7 @@ namespace QuanLyBanQuanAo.GUI
             banner = new BannerThanThiet();
             banner.Dock = DockStyle.Top;
             this.Controls.Add(banner);
-            banner.SendToBack();
+            banner.SendToBack(); // Đưa banner về cuối Z-order để WinForms ưu tiên dock Top trước, tự động đẩy pnlNoiDung xuống dưới
         }
 
         /// <summary>Tra số đơn đã đặt của số điện thoại đang nhập -> cập nhật banner, % giảm và tổng tiền.</summary>
@@ -301,6 +336,7 @@ namespace QuanLyBanQuanAo.GUI
             }
             CapNhatTongTien();
         }
+
         private void btnXacNhanDatHang_Click(object sender, EventArgs e)
         {
             if (txtDienThoai.Text.Trim() == "" || txtHoTenKhach.Text.Trim() == "" || txtDiaChi.Text.Trim() == "")
@@ -422,6 +458,7 @@ namespace QuanLyBanQuanAo.GUI
             lblThongTinSP.Text = "Chọn sản phẩm để xem trước";
             LoadSanPham("");
         }
+
         private void txtDienThoai_TextChanged(object sender, EventArgs e)
         {
             if (banner == null) return;
