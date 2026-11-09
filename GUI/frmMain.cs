@@ -38,6 +38,9 @@ namespace QuanLyBanQuanAo.GUI
             mnuLapHoaDon.Visible = admin || quanLy;
             mnuThongKe.Visible = admin || quanLy;
 
+            // Bổ sung menu Nhà cung cấp và Hóa đơn nhập hàng vào MenuStrip bằng code (đảm bảo không lỗi Designer)
+            ThemCacMenuMoi(admin, quanLy);
+
             // Người mua: menu "Mua hàng" (Xem sản phẩm -> Giỏ hàng & đặt hàng), mở sẵn form xem sản phẩm
             if (!admin && !quanLy)
             {
@@ -47,6 +50,80 @@ namespace QuanLyBanQuanAo.GUI
                 mnuXemSP.Click += delegate { MoFormCon(new frmCuaHang()); };
                 mnuHoaDon.DropDownItems.Insert(0, mnuXemSP);
                 MoFormCon(new frmCuaHang());
+            }
+        }
+
+        private void ThemCacMenuMoi(bool admin, bool quanLy)
+        {
+            if (admin || quanLy)
+            {
+                // 1. Menu Nhà cung cấp trong Danh mục
+                ToolStripMenuItem mnuNCC = new ToolStripMenuItem("Nhà cung cấp");
+                mnuNCC.Click += delegate
+                {
+                    MoFormCon(new frmDanhMuc("Nhà cung cấp", "tblNCC", new ColSpec[] {
+                        new ColSpec("MaNCC", "Mã NCC"),
+                        new ColSpec("TenNCC", "Tên nhà cung cấp"),
+                        new ColSpec("DiaChi", "Địa chỉ"),
+                        new ColSpec("DienThoai", "Điện thoại", "phone", true, null)
+                    }, admin));
+                };
+                mnuDanhMuc.DropDownItems.Add(mnuNCC);
+
+                // 2. Menu Mùa thời trang
+                ToolStripMenuItem mnuMua = new ToolStripMenuItem("Mùa thời trang");
+                mnuMua.Click += delegate
+                {
+                    MoFormCon(new frmDanhMuc("Mùa thời trang", "tblMua", new ColSpec[] {
+                        new ColSpec("MaMua", "Mã mùa"),
+                        new ColSpec("TenMua", "Tên mùa")
+                    }, admin));
+                };
+                mnuDanhMuc.DropDownItems.Add(mnuMua);
+
+                // 3. Menu Đối tượng
+                ToolStripMenuItem mnuDT = new ToolStripMenuItem("Đối tượng sử dụng");
+                mnuDT.Click += delegate
+                {
+                    MoFormCon(new frmDanhMuc("Đối tượng sử dụng", "tblDoiTuong", new ColSpec[] {
+                        new ColSpec("MaDoiTuong", "Mã đối tượng"),
+                        new ColSpec("TenDoiTuong", "Tên đối tượng (Nam, Nữ...)")
+                    }, admin));
+                };
+                mnuDanhMuc.DropDownItems.Add(mnuDT);
+
+                // 4. Menu Nơi sản xuất
+                ToolStripMenuItem mnuNSX = new ToolStripMenuItem("Nơi sản xuất");
+                mnuNSX.Click += delegate
+                {
+                    MoFormCon(new frmDanhMuc("Nơi sản xuất", "tblNoiSanXuat", new ColSpec[] {
+                        new ColSpec("MaNSX", "Mã NSX"),
+                        new ColSpec("TenNSX", "Tên nơi sản xuất")
+                    }, admin));
+                };
+                mnuDanhMuc.DropDownItems.Add(mnuNSX);
+
+                // 5. Menu Công việc
+                if (admin)
+                {
+                    ToolStripMenuItem mnuCV = new ToolStripMenuItem("Công việc / Chức vụ");
+                    mnuCV.Click += delegate
+                    {
+                        MoFormCon(new frmDanhMuc("Công việc / Chức vụ", "tblCongViec", new ColSpec[] {
+                            new ColSpec("MaCV", "Mã CV"),
+                            new ColSpec("TenCV", "Tên công việc")
+                        }, true));
+                    };
+                    mnuDanhMuc.DropDownItems.Add(mnuCV);
+                }
+
+                // 6. Menu Hóa đơn nhập hàng trong mục Hóa đơn
+                ToolStripMenuItem mnuHDNhap = new ToolStripMenuItem("Hóa đơn nhập hàng");
+                mnuHDNhap.Click += delegate
+                {
+                    MoFormCon(new frmHoaDonNhap());
+                };
+                mnuHoaDon.DropDownItems.Add(mnuHDNhap);
             }
         }
 
@@ -166,7 +243,8 @@ namespace QuanLyBanQuanAo.GUI
                 new ColSpec("GioiTinh", "Giới tính", "combo", true, new string[] { "Nam", "Nữ" }),
                 new ColSpec("DiaChi", "Địa chỉ", "text", false, null),
                 new ColSpec("DienThoai", "Điện thoại", "phone", false, null),
-                new ColSpec("NgaySinh", "Ngày sinh", "date", false, null)
+                new ColSpec("NgaySinh", "Ngày sinh", "date", false, null),
+                new ColSpec("MaCV", "Mã CV", "text", false, null)
             }, PhienDangNhap.Quyen == "Admin"));
         }
 
