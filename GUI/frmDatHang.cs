@@ -18,11 +18,15 @@ namespace QuanLyBanQuanAo.GUI
         DataProcesser dtBase = new DataProcesser();
         Function func = new Function();
         DataTable dtGioHang = GioHang.Bang;   // giỏ hàng dùng chung với form xem sản phẩm (frmCuaHang)
+        BannerThanThiet banner;               // banner ưu đãi khách hàng thân thiết
+        Label lblGiamGia;                     // dòng "đã giảm ..." dưới ô tổng tiền
+        int phanTramGiam = 0;                 // % giảm đang áp cho số điện thoại đang nhập (0 nếu chưa đủ điều kiện)
 
         public frmDatHang()
         {
             InitializeComponent();
             this.dgvSanPham.CellClick += new DataGridViewCellEventHandler(this.dgvSanPham_CellClick);
+            ThemBannerVaUuDai();
             Theme.Apply(this);
         }
         private void frmDatHang_Load(object sender, EventArgs e)
@@ -140,12 +144,14 @@ namespace QuanLyBanQuanAo.GUI
             string sdt = txtDienThoai.Text.Trim();
             if (sdt == "") return;
 
-            DataTable dtKhach = dtBase.DocBang("SELECT TenKhach, DiaChi FROM tblKhach WHERE DienThoai = N'" + sdt + "'");
+            DataTable dtKhach = dtBase.DocBang("SELECT TenKhach, DiaChi FROM tblKhach WHERE DienThoai = @sdt",
+                DataProcesser.P("@sdt", sdt));
             if (dtKhach.Rows.Count > 0)
             {
                 txtHoTenKhach.Text = dtKhach.Rows[0]["TenKhach"].ToString();
                 txtDiaChi.Text = dtKhach.Rows[0]["DiaChi"].ToString();
             }
+            CapNhatUuDai();
         }
         private void btnThemVaoGio_Click(object sender, EventArgs e)
         {
@@ -260,9 +266,59 @@ namespace QuanLyBanQuanAo.GUI
 
         private void CapNhatTongTien()
         {
-            double tong = 0;
-            foreach (DataRow r in dtGioHang.Rows) tong += Convert.ToDouble(r["ThanhTien"]);
-            txtTongTien.Text = tong.ToString("N0");
+            double goc = 0, sau = 0;
+            foreach (DataRow r in dtGioHang.Rows)
+            {
+                goc += Convert.ToDouble(r["ThanhTien"]);
+                sau += KhachThanThiet.ThanhTienSauGiam(Convert.ToInt32(r["SoLuong"]), Convert.ToDouble(r["DonGia"]), phanTramGiam);
+            }
+            txtTongTien.Text = sau.ToString("N0");
+
+            if (lblGiamGia != null)
+                lblGiamGia.Text = (phanTramGiam > 0 && goc > 0)
+                    ? "Đã giảm " + phanTramGiam + "% khách thân thiết: -" + (goc - sau).ToString("N0") + " đ (giá gốc " + goc.ToString("N0") + " đ)"
+                    : "";
+        }
+
+        // ---------------- Ưu đãi khách hàng thân thiết
+        /// <summary>Thêm banner trên đầu form (đẩy các control sẵn có xuống) và dòng hiển thị số tiền được giảm.</summary>
+        private void ThemBannerVaUuDai()
+        {
+            lblGiamGia = new Label();
+            lblGiamGia.AutoSize = false;
+            lblGiamGia.Font = new Font("Arial", 9.5f, FontStyle.Bold);
+            lblGiamGia.ForeColor = Theme.Purple;
+            lblGiamGia.UseMnemonic = false;
+            lblGiamGia.Location = new Point(label3.Left, txtTongTien.Bottom + 4);
+            lblGiamGia.Size = new Size(txtTongTien.Right - label3.Left, 40);
+            this.Controls.Add(lblGiamGia);
+
+            banner = new BannerThanThiet();
+            int cao = banner.Height;
+            foreach (Control c in this.Controls) c.Top += cao;   // nhường chỗ cho banner ở trên cùng
+
+            banner.Location = new Point(0, 0);
+            banner.Width = this.ClientSize.Width;
+            banner.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.Controls.Add(banner);
+        }
+
+        /// <summary>Tra số đơn đã đặt của số điện thoại đang nhập -> cập nhật banner, % giảm và tổng tiền.</summary>
+        private void CapNhatUuDai()
+        {
+            string sdt = txtDienThoai.Text.Trim();
+            if (sdt == "")
+            {
+                phanTramGiam = 0;
+                banner.DatDongCaNhan("");
+            }
+            else
+            {
+                int daDat = KhachThanThiet.DemDonDaDat(sdt);
+                phanTramGiam = KhachThanThiet.DuocGiam(daDat) ? KhachThanThiet.PhanTramGiam : 0;
+                banner.DatDongCaNhan(KhachThanThiet.ThongBaoCaNhan(daDat));
+            }
+            CapNhatTongTien();
         }
         private void btnXacNhanDatHang_Click(object sender, EventArgs e)
         {
@@ -279,8 +335,15 @@ namespace QuanLyBanQuanAo.GUI
             }
 
             string maHD = func.CreateKey("DH");
-            double tongTien = 0;
-            foreach (DataRow r in dtGioHang.Rows) tongTien += Convert.ToDouble(r["ThanhTien"]);
+
+            // ưu đãi khách thân thiết: tính lại từ CSDL ngay lúc đặt (không dựa vào số liệu cũ trên màn hình)
+            int giamPhanTram = KhachThanThiet.PhanTramGiamCho(txtDienThoai.Text.Trim());
+            double tongGoc = 0, tongTien = 0;
+            foreach (DataRow r in dtGioHang.Rows)
+            {
+                tongGoc += Convert.ToDouble(r["ThanhTien"]);
+                tongTien += KhachThanThiet.ThanhTienSauGiam(Convert.ToInt32(r["SoLuong"]), Convert.ToDouble(r["DonGia"]), giamPhanTram);
+            }
 
             // ----- Hình thức thanh toán: chuyển khoản thì hiện QR + bắt buộc tải ảnh chuyển khoản
             string hinhThuc = rdoChuyenKhoan.Checked ? "Chuyển khoản" : "Tiền mặt";
@@ -329,11 +392,12 @@ namespace QuanLyBanQuanAo.GUI
                 }
             }
 
+            string ghiChu = giamPhanTram > 0 ? "Ưu đãi khách hàng thân thiết: giảm " + giamPhanTram + "%" : null;
             bool okHD = dtBase.CapNhatDuLieu(
-                "INSERT INTO tblHDBan(MaHDBan, MaNhanVien, NgayBan, MaKhach, TongTien, TrangThai, HinhThucThanhToan, AnhChuyenKhoan) " +
-                "VALUES(@ma, NULL, GETDATE(), @kh, @tt, N'Chờ xác nhận', @ht, @anh)",
+                "INSERT INTO tblHDBan(MaHDBan, MaNhanVien, NgayBan, MaKhach, TongTien, TrangThai, HinhThucThanhToan, AnhChuyenKhoan, GhiChu) " +
+                "VALUES(@ma, NULL, GETDATE(), @kh, @tt, N'Chờ xác nhận', @ht, @anh, @gc)",
                 DataProcesser.P("@ma", maHD), DataProcesser.P("@kh", maKhach), DataProcesser.P("@tt", tongTien),
-                DataProcesser.P("@ht", hinhThuc), DataProcesser.P("@anh", tenAnh));
+                DataProcesser.P("@ht", hinhThuc), DataProcesser.P("@anh", tenAnh), DataProcesser.P("@gc", ghiChu));
             if (!okHD)
             {
                 // tạo đơn thất bại thì xóa ảnh vừa copy để không bị rác
@@ -346,17 +410,22 @@ namespace QuanLyBanQuanAo.GUI
                 string maQA = r["MaQuanAo"].ToString();
                 int sl = Convert.ToInt32(r["SoLuong"]);
                 double dg = Convert.ToDouble(r["DonGia"]);
-                double tt = Convert.ToDouble(r["ThanhTien"]);
+                double tt = KhachThanThiet.ThanhTienSauGiam(sl, dg, giamPhanTram);   // thành tiền sau giảm
 
-                string sqlCT = string.Format("INSERT INTO tblChiTietHDBan VALUES(N'{0}', N'{1}', {2}, {3}, 0, {4})",
-                    maHD, maQA, sl, dg, tt);
-                dtBase.CapNhatDuLieu(sqlCT);
+                dtBase.CapNhatDuLieu("INSERT INTO tblChiTietHDBan(MaHDBan, MaQuanAo, SoLuong, DonGia, GiamGia, ThanhTien) " +
+                                     "VALUES(@ma, @qa, @sl, @dg, @gg, @tt)",
+                    DataProcesser.P("@ma", maHD), DataProcesser.P("@qa", maQA), DataProcesser.P("@sl", sl),
+                    DataProcesser.P("@dg", dg), DataProcesser.P("@gg", (double)giamPhanTram), DataProcesser.P("@tt", tt));
 
                 string sqlTruKho = string.Format("UPDATE tblQuanAo SET SoLuong = SoLuong - {0} WHERE MaQuanAo = N'{1}'", sl, maQA);
                 dtBase.CapNhatDuLieu(sqlTruKho);
             }
 
+            PhienDangNhap.SoDienThoai = sdt;   // để form Lịch sử đơn hàng điền sẵn số điện thoại
             string thongBao = "Đặt hàng thành công! Mã đơn hàng: " + maHD;
+            if (giamPhanTram > 0)
+                thongBao += "\nƯu đãi khách hàng thân thiết: giảm " + giamPhanTram + "% (tiết kiệm " +
+                            (tongGoc - tongTien).ToString("N0") + " VNĐ). Tổng thanh toán: " + tongTien.ToString("N0") + " VNĐ.";
             if (hinhThuc == "Chuyển khoản")
                 thongBao += "\nCửa hàng sẽ xác nhận đơn sau khi kiểm tra khoản chuyển khoản của bạn.";
             else
@@ -366,6 +435,7 @@ namespace QuanLyBanQuanAo.GUI
             dtGioHang.Clear();
             GioHang.PhienBanKho++;   // báo form xem sản phẩm nạp lại tồn kho
             txtTongTien.Text = "0";
+            CapNhatUuDai();   // đơn vừa đặt đã được tính -> cập nhật lại banner/ưu đãi cho đơn sau
             rdoTienMat.Checked = true;
             picXemTruoc.Image = null;
             lblThongTinSP.Text = "Chọn sản phẩm để xem trước";
@@ -373,7 +443,14 @@ namespace QuanLyBanQuanAo.GUI
         }
         private void txtDienThoai_TextChanged(object sender, EventArgs e)
         {
-
+            if (banner == null) return;
+            // đủ 10 số thì tra ưu đãi ngay; đang sửa số thì bỏ thông báo/ưu đãi của số cũ
+            if (txtDienThoai.Text.Trim().Length == 10) CapNhatUuDai();
+            else
+            {
+                banner.DatDongCaNhan("");
+                if (phanTramGiam != 0) { phanTramGiam = 0; CapNhatTongTien(); }
+            }
         }
     }
 }

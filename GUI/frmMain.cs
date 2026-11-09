@@ -21,6 +21,7 @@ namespace QuanLyBanQuanAo.GUI
             TaoNenVaTrangThai();
 
             GioHang.Bang.Clear();   // phiên mới -> giỏ hàng trống
+            PhienDangNhap.SoDienThoai = "";
             this.Text = "CHƯƠNG TRÌNH QUẢN LÝ BÁN QUẦN ÁO - Xin chào: " + PhienDangNhap.HoTen + " (" + PhienDangNhap.Quyen + ")";
 
             // PHÂN QUYỀN TRÊN MENU THEO VAI TRÒ
@@ -49,6 +50,9 @@ namespace QuanLyBanQuanAo.GUI
                 ToolStripMenuItem mnuXemSP = new ToolStripMenuItem("Xem sản phẩm");
                 mnuXemSP.Click += delegate { MoFormCon(new frmCuaHang()); };
                 mnuHoaDon.DropDownItems.Insert(0, mnuXemSP);
+                ToolStripMenuItem mnuLichSu = new ToolStripMenuItem("Lịch sử đơn hàng");
+                mnuLichSu.Click += delegate { MoFormCon(new frmLichSuDonHang()); };
+                mnuHoaDon.DropDownItems.Add(mnuLichSu);
                 MoFormCon(new frmCuaHang());
             }
         }

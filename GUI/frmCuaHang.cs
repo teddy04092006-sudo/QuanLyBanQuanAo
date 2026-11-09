@@ -24,10 +24,12 @@ namespace QuanLyBanQuanAo.GUI
         private DataRow dongChon;
         private int phienBanDaNap = -1;
         private bool dangKhoiTao = true;
+        private BannerThanThiet banner;   // banner ưu đãi khách hàng thân thiết
 
         public frmCuaHang()
         {
             InitializeComponent();
+            ThemBanner();
             cboSapXep.SelectedIndex = 0;
             HienChiTiet(null);
             Theme.Apply(this);
@@ -67,6 +69,7 @@ namespace QuanLyBanQuanAo.GUI
 
             NapSanPham();
             CapNhatNutGio();
+            CapNhatBanner();
             dangKhoiTao = false;
             cboLoai.SelectedIndexChanged += delegate { NapSanPham(); };
             cboSapXep.SelectedIndexChanged += delegate { NapSanPham(); };
@@ -76,6 +79,7 @@ namespace QuanLyBanQuanAo.GUI
         {
             if (dangKhoiTao) return;
             CapNhatNutGio();
+            CapNhatBanner();
             // vừa có đơn đặt thành công (tồn kho đổi) -> nạp lại danh sách
             if (phienBanDaNap != GioHang.PhienBanKho) NapSanPham();
         }
@@ -266,6 +270,22 @@ namespace QuanLyBanQuanAo.GUI
             CapNhatNutGio();
             lblThongBao.Text = "Đã thêm " + sl + " x " + Convert.ToString(dongChon["TenQuanAo"]) +
                                " vào giỏ. Bấm \"Giỏ hàng - Đặt hàng\" phía trên để thanh toán.";
+        }
+
+        // ================================================================ banner ưu đãi khách thân thiết
+        private void ThemBanner()
+        {
+            banner = new BannerThanThiet();
+            banner.Dock = DockStyle.Top;
+            this.Controls.Add(banner);
+            this.Controls.SetChildIndex(banner, this.Controls.Count - 1);   // ra sau cùng = được xếp trên cùng, phía trên thanh lọc
+        }
+
+        /// <summary>Khách đã đặt hàng trong phiên này thì banner hiện thêm tình trạng ưu đãi của họ.</summary>
+        private void CapNhatBanner()
+        {
+            string sdt = PhienDangNhap.SoDienThoai;
+            banner.DatDongCaNhan(sdt == "" ? "" : KhachThanThiet.ThongBaoCaNhan(KhachThanThiet.DemDonDaDat(sdt)));
         }
 
         private void CapNhatNutGio()
