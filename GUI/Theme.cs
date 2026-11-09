@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -8,28 +8,46 @@ namespace QuanLyBanQuanAo.GUI
 {
     /// <summary>
     /// Bảng màu + hàm tô màu dùng chung cho mọi form.
+    /// Phong cách: tông xanh navy - xanh dương trên nền sáng dịu, điểm nhấn rất ít (cùng tông với giao diện web Alazea).
     /// Cách dùng: gọi Theme.Apply(this) ở cuối constructor của form.
     /// Control được thêm vào SAU đó (ví dụ thẻ sản phẩm) cũng tự được tô màu.
+    /// Muốn đổi cả phong cách chỉ cần sửa các màu ở mục "bảng màu" bên dưới.
     /// </summary>
     internal static class Theme
     {
         // ---------------------------------------------------------------- bảng màu
-        public static readonly Color Primary     = Color.FromArgb(0, 121, 140);     // xanh ngọc
-        public static readonly Color PrimaryDark = Color.FromArgb(0, 77, 92);
-        public static readonly Color PrimaryLight= Color.FromArgb(224, 244, 247);
-        public static readonly Color Accent      = Color.FromArgb(255, 107, 107);   // san hô
-        public static readonly Color Gold        = Color.FromArgb(255, 193, 7);
-        public static readonly Color FormBack    = Color.FromArgb(238, 247, 249);
-        public static readonly Color RowAlt      = Color.FromArgb(229, 245, 248);
-        public static readonly Color RowSelect   = Color.FromArgb(255, 224, 130);
-        public static readonly Color FocusBack   = Color.FromArgb(255, 250, 205);
+        public const string FontChu = "Segoe UI";
 
-        public static readonly Color Green  = Color.FromArgb(39, 174, 96);
-        public static readonly Color Blue   = Color.FromArgb(41, 128, 185);
-        public static readonly Color Orange = Color.FromArgb(243, 156, 18);
-        public static readonly Color Red    = Color.FromArgb(231, 76, 60);
-        public static readonly Color Purple = Color.FromArgb(142, 68, 173);
-        public static readonly Color Gray   = Color.FromArgb(127, 140, 141);
+        // Dải xanh chủ đạo (từ đậm tới nhạt)
+        public static readonly Color PrimaryDark  = Color.FromArgb(16, 33, 76);     // navy đậm: thanh menu, tiêu đề, chữ nhấn
+        public static readonly Color Primary      = Color.FromArgb(30, 92, 184);    // xanh dương chính
+        public static readonly Color Accent       = Color.FromArgb(21, 101, 232);   // xanh dương sáng: nút hành động chính
+        public static readonly Color PrimaryLight = Color.FromArgb(225, 236, 252);  // xanh rất nhạt: nền phụ, lề menu
+        public static readonly Color Gold         = Color.FromArgb(251, 191, 36);   // vàng dịu: CHỈ dùng làm điểm nhấn nhỏ (huy hiệu ưu đãi)
+
+        // Nền và chữ
+        public static readonly Color FormBack     = Color.FromArgb(244, 247, 252);  // nền form
+        public static readonly Color RowAlt       = Color.FromArgb(248, 250, 254);  // dòng xen kẽ trong bảng
+        public static readonly Color RowSelect    = Color.FromArgb(219, 234, 254);  // dòng đang chọn
+        public static readonly Color RowCho       = Color.FromArgb(254, 245, 217);  // dòng đơn "Chờ xác nhận" (vàng kem rất nhạt)
+        public static readonly Color FocusBack    = Color.FromArgb(239, 246, 255);  // ô nhập khi đang gõ
+        public static readonly Color Border       = Color.FromArgb(214, 223, 238);  // đường viền, kẻ bảng
+        public static readonly Color TextDark     = Color.FromArgb(28, 40, 74);     // chữ chính
+        public static readonly Color Muted        = Color.FromArgb(100, 116, 139);  // chữ phụ / nút trung tính
+
+        // Màu trạng thái (dùng tiết chế)
+        public static readonly Color Success      = Color.FromArgb(18, 140, 115);   // xanh ngọc dịu: thành công, thêm mới
+        public static readonly Color Danger       = Color.FromArgb(220, 53, 69);    // đỏ: hủy, xóa, lỗi
+        public static readonly Color Warning      = Color.FromArgb(200, 120, 20);   // cam đất: cảnh báo, sắp hết hàng
+        public static readonly Color Slate        = Color.FromArgb(71, 85, 105);    // xám xanh: nút Sửa
+
+        // Tên cũ (các form khác còn dùng) - trỏ về bảng màu mới
+        public static readonly Color Green  = Success;
+        public static readonly Color Blue   = Primary;
+        public static readonly Color Orange = Warning;
+        public static readonly Color Red    = Danger;
+        public static readonly Color Purple = Color.FromArgb(54, 72, 150);          // chàm: nút in/xuất Excel
+        public static readonly Color Gray   = Muted;
 
         // ---------------------------------------------------------------- tô màu đệ quy
         public static void Apply(Control root)
@@ -73,18 +91,19 @@ namespace QuanLyBanQuanAo.GUI
         }
 
         // ---------------------------------------------------------------- nút bấm
-        /// <summary>Chọn màu theo chức năng của nút (dựa vào chữ hoặc tên).</summary>
+        /// <summary>Chọn màu theo chức năng của nút (dựa vào chữ hoặc tên). Toàn bộ cùng dải xanh, chỉ Hủy/Xóa màu đỏ.</summary>
         public static Color MauNut(string text, string name)
         {
             string s = ((text ?? "") + " " + (name ?? "")).ToLowerInvariant();
-            if (s.Contains("xóa") || s.Contains("xoa") || s.Contains("hủy") || s.Contains("huy")) return Red;
-            if (s.Contains("sửa") || s.Contains("sua")) return Orange;
+            if (s.Contains("xóa") || s.Contains("xoa") || s.Contains("hủy") || s.Contains("huy")) return Danger;
+            if (s.Contains("sửa") || s.Contains("sua")) return Slate;
             if (s.Contains("excel") || s.Contains("in hóa") || s.Contains("btnin")) return Purple;
-            if (s.Contains("lưu") || s.Contains("luu") || s.Contains("xác nhận") || s.Contains("xacnhan") || s.Contains("đặt hàng") || s.Contains("dathang")) return Blue;
-            if (s.Contains("khách") || s.Contains("khach")) return Accent;
-            if (s.Contains("thêm") || s.Contains("them") || s.Contains("đăng nhập") || s.Contains("dangnhap")) return Green;
-            if (s.Contains("giỏ") || s.Contains("gio") || s.Contains("quầy") || s.Contains("banquay")) return Accent;
-            if (s.Contains("đóng") || s.Contains("dong") || s.Contains("thoát") || s.Contains("thoat") || s.Contains("bỏ qua") || s.Contains("boqua") || s.Contains("làm mới") || s.Contains("lammoi")) return Gray;
+            if (s.Contains("lưu") || s.Contains("luu") || s.Contains("xác nhận") || s.Contains("xacnhan") || s.Contains("đặt hàng") || s.Contains("dathang")) return Accent;
+            if (s.Contains("khách") || s.Contains("khach")) return Primary;
+            if (s.Contains("thêm") || s.Contains("them")) return Success;
+            if (s.Contains("đăng nhập") || s.Contains("dangnhap")) return Accent;
+            if (s.Contains("giỏ") || s.Contains("gio") || s.Contains("quầy") || s.Contains("banquay")) return Primary;
+            if (s.Contains("đóng") || s.Contains("dong") || s.Contains("thoát") || s.Contains("thoat") || s.Contains("bỏ qua") || s.Contains("boqua") || s.Contains("làm mới") || s.Contains("lammoi")) return Muted;
             return Primary;
         }
 
@@ -104,17 +123,18 @@ namespace QuanLyBanQuanAo.GUI
             b.UseVisualStyleBackColor = false;
             b.FlatStyle = FlatStyle.Flat;
             b.FlatAppearance.BorderSize = 0;
-            b.FlatAppearance.MouseOverBackColor = SangHon(baseColor, 35);
-            b.FlatAppearance.MouseDownBackColor = ToiHon(baseColor, 35);
+            b.FlatAppearance.MouseOverBackColor = SangHon(baseColor, 22);
+            b.FlatAppearance.MouseDownBackColor = ToiHon(baseColor, 25);
             b.ForeColor = Color.White;
             b.Cursor = Cursors.Hand;
             b.Font = new Font(b.Font, FontStyle.Bold);
 
             Color mau = baseColor;
-            b.BackColor = b.Enabled ? mau : Color.FromArgb(189, 195, 199);
+            Color mauTat = Color.FromArgb(176, 187, 204);
+            b.BackColor = b.Enabled ? mau : mauTat;
             b.EnabledChanged += delegate
             {
-                b.BackColor = b.Enabled ? mau : Color.FromArgb(189, 195, 199);
+                b.BackColor = b.Enabled ? mau : mauTat;
             };
         }
 
@@ -124,31 +144,37 @@ namespace QuanLyBanQuanAo.GUI
             g.EnableHeadersVisualStyles = false;
             g.BorderStyle = BorderStyle.None;
             g.BackgroundColor = Color.White;
-            g.GridColor = Color.FromArgb(205, 230, 235);
+            g.GridColor = Color.FromArgb(226, 232, 240);
             g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
 
-            g.ColumnHeadersDefaultCellStyle.BackColor = Primary;
-            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Primary;
-            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            // dòng tiêu đề cột: nền xanh rất nhạt, chữ navy đậm (giống bảng ở trang web)
+            Color nenDau = Color.FromArgb(232, 239, 250);
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            g.ColumnHeadersDefaultCellStyle.BackColor = nenDau;
+            g.ColumnHeadersDefaultCellStyle.ForeColor = PrimaryDark;
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = nenDau;
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = PrimaryDark;
             g.ColumnHeadersDefaultCellStyle.Font = new Font(g.Font, FontStyle.Bold);
             g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
 
+            g.DefaultCellStyle.ForeColor = TextDark;
             g.DefaultCellStyle.SelectionBackColor = RowSelect;
-            g.DefaultCellStyle.SelectionForeColor = Color.Black;
+            g.DefaultCellStyle.SelectionForeColor = PrimaryDark;
+            g.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
             g.AlternatingRowsDefaultCellStyle.BackColor = RowAlt;
-            g.RowTemplate.Height = 26;
+            g.RowTemplate.Height = 28;
         }
 
         // ---------------------------------------------------------------- khung nhóm
         private static void StyleGroup(GroupBox gb)
         {
             gb.ForeColor = PrimaryDark;
-            // ô nhập bên trong vẫn chữ đen cho dễ đọc (ForeColor của GroupBox là thuộc tính được thừa kế)
+            // ô nhập bên trong vẫn chữ tối cho dễ đọc (ForeColor của GroupBox là thuộc tính được thừa kế)
             foreach (Control c in gb.Controls)
             {
                 if (c is TextBox || c is ComboBox || c is NumericUpDown || c is DateTimePicker)
-                    c.ForeColor = Color.Black;
+                    c.ForeColor = TextDark;
             }
             gb.ControlAdded -= GroupControlAdded;
             gb.ControlAdded += GroupControlAdded;
@@ -158,10 +184,10 @@ namespace QuanLyBanQuanAo.GUI
         {
             Control c = e.Control;
             if (c is TextBox || c is ComboBox || c is NumericUpDown || c is DateTimePicker)
-                c.ForeColor = Color.Black;
+                c.ForeColor = TextDark;
         }
 
-        // ---------------------------------------------------------------- ô nhập: nền vàng nhạt khi đang gõ
+        // ---------------------------------------------------------------- ô nhập: nền xanh rất nhạt khi đang gõ
         private static void StyleTextBox(TextBox t)
         {
             Color goc = t.BackColor;
@@ -177,13 +203,13 @@ namespace QuanLyBanQuanAo.GUI
             if (tieuDe || (l.Name == "lblTieuDe" && !chuTrang)) l.ForeColor = PrimaryDark;
         }
 
-        // ---------------------------------------------------------------- menu màu
+        // ---------------------------------------------------------------- menu
         public static void StyleMenu(MenuStrip m)
         {
             m.Renderer = new MenuRenderer();
             m.BackColor = PrimaryDark;
             m.ForeColor = Color.White;
-            m.Font = new Font(m.Font, FontStyle.Bold);
+            m.Font = new Font(FontChu, 10f, FontStyle.Regular);
         }
 
         /// <summary>Vẽ nền gradient cho một vùng.</summary>
@@ -196,17 +222,19 @@ namespace QuanLyBanQuanAo.GUI
 
         private class MenuColors : ProfessionalColorTable
         {
-            public override Color MenuItemSelected { get { return Primary; } }
+            // mục của thanh menu ngang khi di chuột / bấm
             public override Color MenuItemSelectedGradientBegin { get { return Primary; } }
             public override Color MenuItemSelectedGradientEnd { get { return Primary; } }
             public override Color MenuItemPressedGradientBegin { get { return Accent; } }
             public override Color MenuItemPressedGradientEnd { get { return Accent; } }
-            public override Color MenuItemBorder { get { return Gold; } }
+            // mục trong danh sách thả xuống khi di chuột: nền xanh nhạt, chữ navy
+            public override Color MenuItemSelected { get { return RowSelect; } }
+            public override Color MenuItemBorder { get { return Color.FromArgb(147, 180, 230); } }
             public override Color ToolStripDropDownBackground { get { return Color.White; } }
             public override Color ImageMarginGradientBegin { get { return PrimaryLight; } }
             public override Color ImageMarginGradientMiddle { get { return PrimaryLight; } }
             public override Color ImageMarginGradientEnd { get { return PrimaryLight; } }
-            public override Color MenuBorder { get { return PrimaryDark; } }
+            public override Color MenuBorder { get { return Border; } }
         }
 
         private class MenuRenderer : ToolStripProfessionalRenderer
@@ -215,15 +243,15 @@ namespace QuanLyBanQuanAo.GUI
 
             protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
             {
-                // mục ở thanh menu ngang: chữ trắng; mục trong danh sách thả xuống: chữ xanh đậm
-                e.TextColor = e.Item.Owner is MenuStrip ? Color.White : (e.Item.Selected ? Color.White : PrimaryDark);
+                // mục ở thanh menu ngang: chữ trắng; mục trong danh sách thả xuống: chữ navy
+                e.TextColor = e.Item.Owner is MenuStrip ? Color.White : PrimaryDark;
                 base.OnRenderItemText(e);
             }
 
             protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
             {
                 if (e.ToolStrip is MenuStrip)
-                    VeGradient(e.Graphics, new Rectangle(Point.Empty, e.ToolStrip.Size), PrimaryDark, Primary, 0f);
+                    VeGradient(e.Graphics, new Rectangle(Point.Empty, e.ToolStrip.Size), PrimaryDark, Color.FromArgb(24, 52, 112), 0f);
                 else
                     base.OnRenderToolStripBackground(e);
             }

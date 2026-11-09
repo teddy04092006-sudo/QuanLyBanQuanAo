@@ -144,10 +144,10 @@ namespace QuanLyBanQuanAo.GUI
                 {
                     g.SmoothingMode = SmoothingMode.AntiAlias;
                     g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
-                    Theme.VeGradient(g, new Rectangle(0, 0, 1600, 900), Color.FromArgb(0, 121, 140), Color.FromArgb(106, 76, 147), 45f);
+                    Theme.VeGradient(g, new Rectangle(0, 0, 1600, 900), Color.FromArgb(16, 33, 76), Color.FromArgb(30, 92, 184), 45f);
                     using (SolidBrush b1 = new SolidBrush(Color.FromArgb(40, 255, 255, 255)))
-                    using (SolidBrush b2 = new SolidBrush(Color.FromArgb(35, 255, 193, 7)))
-                    using (SolidBrush b3 = new SolidBrush(Color.FromArgb(30, 255, 107, 107)))
+                    using (SolidBrush b2 = new SolidBrush(Color.FromArgb(40, 147, 197, 253)))
+                    using (SolidBrush b3 = new SolidBrush(Color.FromArgb(45, 37, 99, 235)))
                     {
                         g.FillEllipse(b1, -150, -150, 600, 600);
                         g.FillEllipse(b2, 1150, 450, 650, 650);
@@ -156,12 +156,12 @@ namespace QuanLyBanQuanAo.GUI
                     StringFormat sf = new StringFormat();
                     sf.Alignment = StringAlignment.Center;
                     sf.LineAlignment = StringAlignment.Center;
-                    using (Font f1 = new Font("Times New Roman", 54, FontStyle.Bold | FontStyle.Italic))
-                    using (Font f2 = new Font("Arial", 22, FontStyle.Regular))
+                    using (Font f1 = new Font(Theme.FontChu, 46, FontStyle.Bold))
+                    using (Font f2 = new Font(Theme.FontChu, 20, FontStyle.Regular))
                     {
                         g.DrawString(Function.TenShop, f1, Brushes.White, new RectangleF(0, 300, 1600, 150), sf);
                         g.DrawString("Quản lý bán quần áo  -  Xin chào, " + PhienDangNhap.HoTen, f2,
-                            new SolidBrush(Color.FromArgb(255, 235, 150)), new RectangleF(0, 450, 1600, 60), sf);
+                            new SolidBrush(Color.FromArgb(191, 219, 254)), new RectangleF(0, 450, 1600, 60), sf);
                     }
                 }
                 mdi.BackgroundImage = bmp;
@@ -178,7 +178,7 @@ namespace QuanLyBanQuanAo.GUI
             nd.Spring = true;
             nd.TextAlign = ContentAlignment.MiddleLeft;
             ToolStripStatusLabel dh = new ToolStripStatusLabel(DateTime.Now.ToString("dd/MM/yyyy  HH:mm:ss"));
-            dh.ForeColor = Color.FromArgb(255, 224, 130);
+            dh.ForeColor = Color.FromArgb(191, 219, 254);
             st.Items.Add(nd);
             st.Items.Add(dh);
             this.Controls.Add(st);

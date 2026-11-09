@@ -44,8 +44,8 @@ namespace QuanLyBanQuanAo.GUI
         {
             lblTieuDe = new Label();
             lblTieuDe.Text = "LỊCH SỬ ĐƠN HÀNG CỦA BẠN";
-            lblTieuDe.Font = new Font("Arial", 14, FontStyle.Bold);
-            lblTieuDe.ForeColor = Color.Firebrick;
+            lblTieuDe.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            lblTieuDe.ForeColor = Theme.PrimaryDark;
             lblTieuDe.UseMnemonic = false;
             Controls.Add(lblTieuDe);
 
@@ -71,20 +71,20 @@ namespace QuanLyBanQuanAo.GUI
             btnXem = UI.Btn(gb, "Xem lịch sử", 540, 22, 130, delegate { TraCuu(); });
 
             lblKetQua = new Label();
-            lblKetQua.Font = new Font("Arial", 9.5f, FontStyle.Bold);
-            lblKetQua.ForeColor = Color.DarkGreen;
+            lblKetQua.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            lblKetQua.ForeColor = Theme.Success;
             lblKetQua.UseMnemonic = false;
             lblKetQua.Text = "Nhập số điện thoại đã dùng khi đặt hàng để xem lại các đơn của bạn.";
             Controls.Add(lblKetQua);
 
             lblInfo = new Label();
-            lblInfo.Font = new Font("Arial", 9.5f, FontStyle.Bold);
-            lblInfo.ForeColor = Color.DarkBlue;
+            lblInfo.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            lblInfo.ForeColor = Theme.Primary;
             lblInfo.UseMnemonic = false;
             Controls.Add(lblInfo);
 
             lblTong = new Label();
-            lblTong.Font = new Font("Arial", 10, FontStyle.Bold);
+            lblTong.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblTong.UseMnemonic = false;
             Controls.Add(lblTong);
 
@@ -168,20 +168,20 @@ namespace QuanLyBanQuanAo.GUI
             foreach (DataGridViewRow r in dgvDon.Rows)
             {
                 string t = Convert.ToString(r.Cells[C_TT].Value);
-                if (t == "Chờ xác nhận") r.DefaultCellStyle.BackColor = Color.FromArgb(255, 236, 200);
-                else if (t == "Đã hủy") r.DefaultCellStyle.ForeColor = Color.Gray;
+                if (t == "Chờ xác nhận") r.DefaultCellStyle.BackColor = Theme.RowCho;
+                else if (t == "Đã hủy") r.DefaultCellStyle.ForeColor = Theme.Muted;
                 else if (t == "Đã thanh toán") daMua += Convert.ToDouble(r.Cells[C_TIEN].Value);
             }
 
             if (dt.Rows.Count == 0)
             {
-                lblKetQua.ForeColor = Color.Firebrick;
+                lblKetQua.ForeColor = Theme.PrimaryDark;
                 lblKetQua.Text = "Không tìm thấy đơn hàng nào" + (cboTT.SelectedIndex > 0 ? " ở trạng thái \"" + cboTT.Text + "\"" : "") +
                                  " với số điện thoại " + sdt + ".";
             }
             else
             {
-                lblKetQua.ForeColor = Color.DarkGreen;
+                lblKetQua.ForeColor = Theme.Success;
                 lblKetQua.Text = "Khách hàng: " + Convert.ToString(dt.Rows[0]["TenKhach"]) + "  |  " + dt.Rows.Count +
                                  " đơn  |  Đã thanh toán: " + daMua.ToString("N0") + " VNĐ";
             }

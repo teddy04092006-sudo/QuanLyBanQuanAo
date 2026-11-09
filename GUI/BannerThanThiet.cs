@@ -40,7 +40,7 @@ namespace QuanLyBanQuanAo.GUI
             if (rc.Width <= 0 || rc.Height <= 0) return;
 
             // nền gradient tím -> san hô
-            using (LinearGradientBrush nen = new LinearGradientBrush(rc, Theme.Purple, Theme.Accent, 0f))
+            using (LinearGradientBrush nen = new LinearGradientBrush(rc, Theme.PrimaryDark, Theme.Accent, 0f))
                 g.FillRectangle(nen, rc);
 
             // vài hình tròn mờ trang trí
@@ -60,7 +60,7 @@ namespace QuanLyBanQuanAo.GUI
             StringFormat giua = new StringFormat();
             giua.Alignment = StringAlignment.Center;
             giua.LineAlignment = StringAlignment.Center;
-            using (Font fBadge = new Font("Arial", 13, FontStyle.Bold))
+            using (Font fBadge = new Font("Segoe UI", 13, FontStyle.Bold))
             using (SolidBrush chuBadge = new SolidBrush(Theme.PrimaryDark))
                 g.DrawString("-" + KhachThanThiet.PhanTramGiam + "%", fBadge, chuBadge, huyHieu, giua);
 
@@ -72,8 +72,8 @@ namespace QuanLyBanQuanAo.GUI
 
             StringFormat trai = new StringFormat();
             trai.Trimming = StringTrimming.EllipsisCharacter;
-            using (Font f1 = new Font("Arial", 13, FontStyle.Bold))
-            using (Font f2 = new Font("Arial", 9.5f, FontStyle.Regular))
+            using (Font f1 = new Font("Segoe UI", 13, FontStyle.Bold))
+            using (Font f2 = new Font("Segoe UI", 9.5f, FontStyle.Regular))
             {
                 g.DrawString("ƯU ĐÃI KHÁCH HÀNG THÂN THIẾT", f1, Brushes.White,
                     new RectangleF(xChu, 8, rongSuKien, 26), trai);
@@ -92,8 +92,8 @@ namespace QuanLyBanQuanAo.GUI
                 canGiua.Alignment = StringAlignment.Center;
                 canGiua.LineAlignment = StringAlignment.Center;
                 canGiua.Trimming = StringTrimming.EllipsisWord;
-                using (Font f3 = new Font("Arial", 9.5f, FontStyle.Bold))
-                using (SolidBrush chuVang = new SolidBrush(Color.FromArgb(255, 235, 150)))
+                using (Font f3 = new Font("Segoe UI", 9.5f, FontStyle.Bold))
+                using (SolidBrush chuVang = new SolidBrush(Color.FromArgb(219, 234, 254)))
                     g.DrawString(dongCaNhan, f3, chuVang,
                         new RectangleF(khung.Left + 6, khung.Top + 2, khung.Width - 12, khung.Height - 4), canGiua);
             }

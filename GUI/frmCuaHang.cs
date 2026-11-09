@@ -174,14 +174,14 @@ namespace QuanLyBanQuanAo.GUI
 
             Label ten = new Label();
             ten.Text = Convert.ToString(r["TenQuanAo"]);
-            ten.Font = new Font("Arial", 9.5f, FontStyle.Bold);
+            ten.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             ten.Left = 8; ten.Top = 182; ten.Width = 182; ten.Height = 38;
             p.Controls.Add(ten);
 
             Label gia = new Label();
             gia.Text = Convert.ToDouble(r["DonGiaBan"]).ToString("N0") + " đ";
-            gia.Font = new Font("Arial", 11, FontStyle.Bold);
-            gia.ForeColor = Color.FromArgb(214, 48, 49);
+            gia.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            gia.ForeColor = Theme.PrimaryDark;
             gia.Left = 8; gia.Top = 222; gia.Width = 182; gia.Height = 22;
             p.Controls.Add(gia);
 
@@ -193,8 +193,8 @@ namespace QuanLyBanQuanAo.GUI
             int ton = Convert.ToInt32(r["SoLuong"]);
             Label kho = new Label();
             kho.Left = 8; kho.Top = 268; kho.Width = 182; kho.Height = 20;
-            if (ton <= 5) { kho.Text = "Chỉ còn " + ton + " sản phẩm"; kho.ForeColor = Color.DarkOrange; }
-            else { kho.Text = "Còn " + ton + " sản phẩm"; kho.ForeColor = Color.Gray; }
+            if (ton <= 5) { kho.Text = "Chỉ còn " + ton + " sản phẩm"; kho.ForeColor = Theme.Warning; }
+            else { kho.Text = "Còn " + ton + " sản phẩm"; kho.ForeColor = Theme.Muted; }
             p.Controls.Add(kho);
 
             EventHandler chon = delegate { ChonThe(p); };
@@ -207,7 +207,7 @@ namespace QuanLyBanQuanAo.GUI
         {
             if (theChon != null && !theChon.IsDisposed) theChon.BackColor = Color.White;
             theChon = p;
-            p.BackColor = Color.FromArgb(255, 240, 200);
+            p.BackColor = Theme.RowSelect;
             HienChiTiet((DataRow)p.Tag);
         }
 
@@ -220,7 +220,7 @@ namespace QuanLyBanQuanAo.GUI
             {
                 picCT.Image = null;
                 lblTenCT.Text = "Chọn một sản phẩm bên trái để xem ảnh và thông tin chi tiết.";
-                lblTenCT.Font = new Font("Arial", 10, FontStyle.Regular);
+                lblTenCT.Font = new Font("Segoe UI", 10, FontStyle.Regular);
                 lblGiaCT.Text = "";
                 lblThongSoCT.Text = "";
                 nudSL.Enabled = false;
@@ -230,7 +230,7 @@ namespace QuanLyBanQuanAo.GUI
 
             int ton = Convert.ToInt32(r["SoLuong"]);
             picCT.Image = LayAnh(Convert.ToString(r["Anh"]));
-            lblTenCT.Font = new Font("Arial", 12, FontStyle.Bold);
+            lblTenCT.Font = new Font("Segoe UI", 12, FontStyle.Bold);
             lblTenCT.Text = Convert.ToString(r["TenQuanAo"]);
             lblGiaCT.Text = Convert.ToDouble(r["DonGiaBan"]).ToString("N0") + " VNĐ";
 

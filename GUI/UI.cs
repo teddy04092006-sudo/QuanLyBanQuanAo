@@ -19,7 +19,7 @@ namespace QuanLyBanQuanAo.GUI
         {
             TextBox t = new TextBox();
             t.Left = x; t.Top = y; t.Width = w; t.ReadOnly = readOnly;
-            if (readOnly) t.BackColor = Color.FromArgb(245, 245, 215);
+            if (readOnly) t.BackColor = Color.FromArgb(238, 242, 249);
             p.Controls.Add(t);
             return t;
         }

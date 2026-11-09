@@ -71,7 +71,7 @@ namespace QuanLyBanQuanAo.GUI
             catch (Exception ex)
             {
                 picQR.Image = null;
-                lblQR.ForeColor = Color.Red;
+                lblQR.ForeColor = Theme.Danger;
                 lblQR.Text = "Không tạo được QR: " + ex.Message;
                 btnTaiLaiQR.Visible = true;
             }

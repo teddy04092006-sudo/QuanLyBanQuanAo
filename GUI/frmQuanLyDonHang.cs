@@ -38,23 +38,23 @@ namespace QuanLyBanQuanAo.GUI
 
             // ----- Tiêu đề và các dòng thông báo
             lblTieuDe.Text = "QUẢN LÝ ĐƠN HÀNG & HÓA ĐƠN";
-            lblTieuDe.Font = new Font("Arial", 14, FontStyle.Bold);
-            lblTieuDe.ForeColor = Color.Firebrick;
+            lblTieuDe.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            lblTieuDe.ForeColor = Theme.PrimaryDark;
             lblTieuDe.AutoSize = true;
             lblTieuDe.UseMnemonic = false;   // để dấu & hiển thị đúng, không bị coi là phím tắt
 
             lblCho.Text = "";
-            lblCho.Font = new Font("Arial", 10, FontStyle.Bold);
+            lblCho.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblCho.AutoSize = true;
 
             lblInfo.Text = "";
-            lblInfo.Font = new Font("Arial", 9.5f, FontStyle.Bold);
-            lblInfo.ForeColor = Color.DarkBlue;
+            lblInfo.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            lblInfo.ForeColor = Theme.Primary;
             lblInfo.AutoSize = false;
             lblInfo.Height = lblInfo.Font.Height + 8;
 
             lblTong.Text = "";
-            lblTong.Font = new Font("Arial", 10, FontStyle.Bold);
+            lblTong.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             lblTong.AutoSize = false;
             lblTong.Height = lblTong.Font.Height + 8;
 
@@ -273,8 +273,8 @@ namespace QuanLyBanQuanAo.GUI
         {
             int n;
             int.TryParse(func.GetFieldValues("SELECT COUNT(*) FROM tblHDBan WHERE TrangThai = N'Chờ xác nhận'"), out n);
-            if (n > 0) { lblCho.Text = "Có " + n + " đơn đang chờ xác nhận!"; lblCho.ForeColor = Color.Red; }
-            else { lblCho.Text = "Không có đơn nào chờ xác nhận"; lblCho.ForeColor = Color.DarkGreen; }
+            if (n > 0) { lblCho.Text = "Có " + n + " đơn đang chờ xác nhận!"; lblCho.ForeColor = Theme.Danger; }
+            else { lblCho.Text = "Không có đơn nào chờ xác nhận"; lblCho.ForeColor = Theme.Success; }
         }
 
         private void LocDon()
@@ -317,8 +317,8 @@ namespace QuanLyBanQuanAo.GUI
             foreach (DataGridViewRow r in dgvDon.Rows)
             {
                 string t = Convert.ToString(r.Cells[7].Value);
-                if (t == "Chờ xác nhận") r.DefaultCellStyle.BackColor = Color.FromArgb(255, 236, 200);
-                else if (t == "Đã hủy") r.DefaultCellStyle.ForeColor = Color.Gray;
+                if (t == "Chờ xác nhận") r.DefaultCellStyle.BackColor = Theme.RowCho;
+                else if (t == "Đã hủy") r.DefaultCellStyle.ForeColor = Theme.Muted;
             }
 
             CapNhatSoDonCho();

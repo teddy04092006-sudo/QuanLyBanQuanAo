@@ -60,8 +60,8 @@ namespace QuanLyBanQuanAo.GUI
         {
             Label lbl = new Label();
             lbl.Text = title.ToUpper();
-            lbl.Font = new Font("Arial", 14, FontStyle.Bold);
-            lbl.ForeColor = Color.Firebrick;
+            lbl.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            lbl.ForeColor = Theme.PrimaryDark;
             lbl.Left = 10; lbl.Top = 8; lbl.Width = 900; lbl.Height = 28;
             Controls.Add(lbl);
 

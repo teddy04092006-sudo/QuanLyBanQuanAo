@@ -52,8 +52,8 @@ namespace QuanLyBanQuanAo.GUI
         {
             Label tieuDe = new Label();
             tieuDe.Text = "HÓA ĐƠN BÁN HÀNG";
-            tieuDe.Font = new Font("Arial", 14, FontStyle.Bold);
-            tieuDe.ForeColor = Color.Firebrick;
+            tieuDe.Font = new Font("Segoe UI", 14, FontStyle.Bold);
+            tieuDe.ForeColor = Theme.PrimaryDark;
             tieuDe.Left = 10; tieuDe.Top = 6; tieuDe.Width = 400; tieuDe.Height = 28;
             Controls.Add(tieuDe);
 
@@ -73,8 +73,8 @@ namespace QuanLyBanQuanAo.GUI
             gb.Controls.Add(dtpNgay);
             lblTrangThai = new Label();
             lblTrangThai.Left = 590; lblTrangThai.Top = 24; lblTrangThai.Width = 360; lblTrangThai.Height = 22;
-            lblTrangThai.Font = new Font("Arial", 10, FontStyle.Bold);
-            lblTrangThai.ForeColor = Color.DarkGreen;
+            lblTrangThai.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            lblTrangThai.ForeColor = Theme.Success;
             gb.Controls.Add(lblTrangThai);
 
             UI.Lbl(gb, "Nhân viên", 15, 52, 85);
@@ -116,7 +116,7 @@ namespace QuanLyBanQuanAo.GUI
             btnThem = UI.Btn(gh, "Thêm vào hóa đơn", 400, 51, 160, btnThem_Click);
             Label goiY = new Label();
             goiY.Text = "(Nhấp đúp vào một dòng bên dưới để xóa khỏi hóa đơn)";
-            goiY.Left = 575; goiY.Top = 58; goiY.Width = 380; goiY.ForeColor = Color.Gray;
+            goiY.Left = 575; goiY.Top = 58; goiY.Width = 380; goiY.ForeColor = Theme.Muted;
             gh.Controls.Add(goiY);
 
             // ---- lưới chi tiết
@@ -129,7 +129,7 @@ namespace QuanLyBanQuanAo.GUI
             // ---- tổng tiền + nút
             Label l1 = UI.Lbl(this, "Tổng tiền", 10, 550, 70);
             txtTongTien = UI.Txt(this, 85, 550, 150, true);
-            txtTongTien.Font = new Font("Arial", 10, FontStyle.Bold);
+            txtTongTien.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             Label l2 = UI.Lbl(this, "Bằng chữ", 250, 550, 65);
             txtBangChu = UI.Txt(this, 320, 550, 655, true);
             l1.Anchor = l2.Anchor = txtTongTien.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -272,7 +272,7 @@ namespace QuanLyBanQuanAo.GUI
             txtGhiChu.Text = "";
             nudSL.Value = 1; nudGG.Value = 0;
             lblTrangThai.Text = "Hóa đơn mới (chưa lưu)";
-            lblTrangThai.ForeColor = Color.DarkOrange;
+            lblTrangThai.ForeColor = Theme.Warning;
             CapNhatTong();
             DatKhoa(false);
         }
@@ -390,7 +390,7 @@ namespace QuanLyBanQuanAo.GUI
 
             trangThai = "Đã thanh toán";
             lblTrangThai.Text = "Đã lưu - Đã thanh toán";
-            lblTrangThai.ForeColor = Color.DarkGreen;
+            lblTrangThai.ForeColor = Theme.Success;
             DatKhoa(true);
             NapHang();
             NapDanhSachHD();
@@ -438,7 +438,7 @@ namespace QuanLyBanQuanAo.GUI
             txtGhiChu.Text = h["GhiChu"] == DBNull.Value ? "" : h["GhiChu"].ToString();
             trangThai = h["TrangThai"].ToString();
             lblTrangThai.Text = "Đang xem - Trạng thái: " + trangThai;
-            lblTrangThai.ForeColor = trangThai == "Đã hủy" ? Color.Red : Color.DarkGreen;
+            lblTrangThai.ForeColor = trangThai == "Đã hủy" ? Theme.Danger : Theme.Success;
             CapNhatTong();
             DatKhoa(true);
         }
@@ -456,7 +456,7 @@ namespace QuanLyBanQuanAo.GUI
             {
                 trangThai = "Đã thanh toán";
                 lblTrangThai.Text = "Đang xem - Trạng thái: Đã thanh toán";
-                lblTrangThai.ForeColor = Color.DarkGreen;
+                lblTrangThai.ForeColor = Theme.Success;
                 DatKhoa(true);
                 MessageBox.Show("Đã xác nhận đơn hàng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -484,7 +484,7 @@ namespace QuanLyBanQuanAo.GUI
             if (!ok) { MessageBox.Show(loi, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); return; }
             trangThai = "Đã hủy";
             lblTrangThai.Text = "Đang xem - Trạng thái: Đã hủy";
-            lblTrangThai.ForeColor = Color.Red;
+            lblTrangThai.ForeColor = Theme.Danger;
             DatKhoa(true);
             NapHang();
             MessageBox.Show("Đã hủy hóa đơn và hoàn trả hàng về kho.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);

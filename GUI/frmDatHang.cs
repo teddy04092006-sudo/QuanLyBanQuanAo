@@ -286,8 +286,8 @@ namespace QuanLyBanQuanAo.GUI
         {
             lblGiamGia = new Label();
             lblGiamGia.AutoSize = false;
-            lblGiamGia.Font = new Font("Arial", 9.5f, FontStyle.Bold);
-            lblGiamGia.ForeColor = Theme.Purple;
+            lblGiamGia.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            lblGiamGia.ForeColor = Theme.Primary;
             lblGiamGia.UseMnemonic = false;
             lblGiamGia.Location = new Point(label3.Left, txtTongTien.Bottom + 4);
             lblGiamGia.Size = new Size(txtTongTien.Right - label3.Left, 40);

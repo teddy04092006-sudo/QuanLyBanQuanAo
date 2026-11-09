@@ -60,7 +60,7 @@
             // flow
             // 
             this.flow.AutoScroll = true;
-            this.flow.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(238)))), ((int)(((byte)(238)))));
+            this.flow.BackColor = System.Drawing.Color.FromArgb(244, 247, 252);
             this.flow.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flow.Location = new System.Drawing.Point(0, 80);
             this.flow.Name = "flow";
@@ -99,7 +99,7 @@
             this.pnlTop.Controls.Add(this.cboSapXep);
             this.pnlTop.Controls.Add(this.lblDem);
             this.pnlTop.Controls.Add(this.pnlGio);
-            this.pnlTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
+            this.pnlTop.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
             this.pnlTop.Name = "pnlTop";
@@ -109,7 +109,7 @@
             // pnlGio
             // 
             this.pnlGio.Controls.Add(this.btnGio);
-            this.pnlGio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
+            this.pnlGio.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.pnlGio.Dock = System.Windows.Forms.DockStyle.Right;
             this.pnlGio.Location = new System.Drawing.Point(940, 0);
             this.pnlGio.Name = "pnlGio";
@@ -119,8 +119,8 @@
             // lblTieuDe
             // 
             this.lblTieuDe.AutoSize = false;
-            this.lblTieuDe.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDe.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.lblTieuDe.Location = new System.Drawing.Point(12, 6);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(600, 28);
@@ -199,7 +199,7 @@
             // lblDem
             // 
             this.lblDem.AutoSize = false;
-            this.lblDem.ForeColor = System.Drawing.Color.DarkBlue;
+            this.lblDem.ForeColor = System.Drawing.Color.FromArgb(30, 92, 184);
             this.lblDem.Location = new System.Drawing.Point(785, 44);
             this.lblDem.Name = "lblDem";
             this.lblDem.Size = new System.Drawing.Size(150, 20);
@@ -207,7 +207,7 @@
             // 
             // btnGio
             // 
-            this.btnGio.Font = new System.Drawing.Font("Arial", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnGio.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnGio.Location = new System.Drawing.Point(15, 34);
             this.btnGio.Name = "btnGio";
             this.btnGio.Size = new System.Drawing.Size(235, 36);
@@ -218,7 +218,7 @@
             // 
             // picCT
             // 
-            this.picCT.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
+            this.picCT.BackColor = System.Drawing.Color.FromArgb(244, 247, 252);
             this.picCT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.picCT.Location = new System.Drawing.Point(20, 15);
             this.picCT.Name = "picCT";
@@ -230,7 +230,7 @@
             // lblTenCT
             // 
             this.lblTenCT.AutoSize = false;
-            this.lblTenCT.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenCT.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenCT.Location = new System.Drawing.Point(20, 345);
             this.lblTenCT.Name = "lblTenCT";
             this.lblTenCT.Size = new System.Drawing.Size(320, 48);
@@ -240,8 +240,8 @@
             // lblGiaCT
             // 
             this.lblGiaCT.AutoSize = false;
-            this.lblGiaCT.Font = new System.Drawing.Font("Arial", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGiaCT.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblGiaCT.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGiaCT.ForeColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.lblGiaCT.Location = new System.Drawing.Point(20, 396);
             this.lblGiaCT.Name = "lblGiaCT";
             this.lblGiaCT.Size = new System.Drawing.Size(320, 30);
@@ -277,7 +277,7 @@
             // 
             // btnThem
             // 
-            this.btnThem.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThem.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnThem.Location = new System.Drawing.Point(20, 600);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(320, 40);
@@ -289,7 +289,7 @@
             // lblThongBao
             // 
             this.lblThongBao.AutoSize = false;
-            this.lblThongBao.ForeColor = System.Drawing.Color.DarkGreen;
+            this.lblThongBao.ForeColor = System.Drawing.Color.FromArgb(18, 140, 115);
             this.lblThongBao.Location = new System.Drawing.Point(20, 648);
             this.lblThongBao.Name = "lblThongBao";
             this.lblThongBao.Size = new System.Drawing.Size(320, 40);

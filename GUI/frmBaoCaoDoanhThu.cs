@@ -69,7 +69,7 @@ namespace QuanLyBanQuanAo.GUI
             foreach (TextBox t in new TextBox[] { txtSoHD, txtDoanhThu, txtLoiNhuan })
             {
                 t.TextAlign = HorizontalAlignment.Right;
-                t.Font = new Font("Arial", 10, FontStyle.Bold);
+                t.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             }
 
             // Hiện luôn báo cáo mặc định khi mở form

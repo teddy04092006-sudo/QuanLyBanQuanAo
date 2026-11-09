@@ -43,8 +43,8 @@
             this.SuspendLayout();
 
             this.lblTieuDe.AutoSize = true;
-            this.lblTieuDe.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDe.ForeColor = System.Drawing.Color.Firebrick;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.lblTieuDe.Location = new System.Drawing.Point(12, 10);
             this.lblTieuDe.Size = new System.Drawing.Size(260, 22);
             this.lblTieuDe.Text = "DANH MỤC KHÁCH HÀNG";

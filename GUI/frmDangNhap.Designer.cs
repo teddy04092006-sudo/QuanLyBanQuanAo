@@ -52,7 +52,7 @@
             //
             // pnlTrai (nền gradient vẽ trong pnlTrai_Paint)
             //
-            this.pnlTrai.BackColor = System.Drawing.Color.FromArgb(0, 109, 119);
+            this.pnlTrai.BackColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.pnlTrai.Controls.Add(this.lblSlogan);
             this.pnlTrai.Controls.Add(this.lblQuanAo);
             this.pnlTrai.Controls.Add(this.lblShop);
@@ -66,8 +66,8 @@
             // lblSlogan
             //
             this.lblSlogan.BackColor = System.Drawing.Color.Transparent;
-            this.lblSlogan.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Italic);
-            this.lblSlogan.ForeColor = System.Drawing.Color.FromArgb(255, 235, 150);
+            this.lblSlogan.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Italic);
+            this.lblSlogan.ForeColor = System.Drawing.Color.FromArgb(191, 219, 254);
             this.lblSlogan.Location = new System.Drawing.Point(0, 270);
             this.lblSlogan.Name = "lblSlogan";
             this.lblSlogan.Size = new System.Drawing.Size(240, 48);
@@ -78,8 +78,8 @@
             // lblQuanAo
             //
             this.lblQuanAo.BackColor = System.Drawing.Color.Transparent;
-            this.lblQuanAo.Font = new System.Drawing.Font("Times New Roman", 16F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
-            this.lblQuanAo.ForeColor = System.Drawing.Color.FromArgb(255, 222, 110);
+            this.lblQuanAo.Font = new System.Drawing.Font("Segoe UI", 16F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.lblQuanAo.ForeColor = System.Drawing.Color.FromArgb(147, 197, 253);
             this.lblQuanAo.Location = new System.Drawing.Point(0, 190);
             this.lblQuanAo.Name = "lblQuanAo";
             this.lblQuanAo.Size = new System.Drawing.Size(240, 32);
@@ -90,7 +90,7 @@
             // lblShop
             //
             this.lblShop.BackColor = System.Drawing.Color.Transparent;
-            this.lblShop.Font = new System.Drawing.Font("Times New Roman", 26F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
+            this.lblShop.Font = new System.Drawing.Font("Segoe UI", 26F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))));
             this.lblShop.ForeColor = System.Drawing.Color.White;
             this.lblShop.Location = new System.Drawing.Point(0, 140);
             this.lblShop.Name = "lblShop";
@@ -111,8 +111,8 @@
             //
             // lblChao
             //
-            this.lblChao.Font = new System.Drawing.Font("Tahoma", 11F, System.Drawing.FontStyle.Bold);
-            this.lblChao.ForeColor = System.Drawing.Color.FromArgb(0, 80, 88);
+            this.lblChao.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblChao.ForeColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.lblChao.Location = new System.Drawing.Point(268, 28);
             this.lblChao.Name = "lblChao";
             this.lblChao.Size = new System.Drawing.Size(344, 52);
@@ -121,8 +121,8 @@
             //
             // label1
             //
-            this.label1.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(0, 109, 119);
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(30, 92, 184);
             this.label1.Location = new System.Drawing.Point(268, 98);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(344, 20);
@@ -132,7 +132,7 @@
             //
             // txtTenDangNhap
             //
-            this.txtTenDangNhap.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.txtTenDangNhap.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.txtTenDangNhap.Location = new System.Drawing.Point(268, 120);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
             this.txtTenDangNhap.Size = new System.Drawing.Size(344, 27);
@@ -141,8 +141,8 @@
             //
             // label2
             //
-            this.label2.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(0, 109, 119);
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(30, 92, 184);
             this.label2.Location = new System.Drawing.Point(268, 162);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(344, 20);
@@ -151,7 +151,7 @@
             //
             // txtMatKhau
             //
-            this.txtMatKhau.Font = new System.Drawing.Font("Tahoma", 12F);
+            this.txtMatKhau.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.txtMatKhau.Location = new System.Drawing.Point(268, 184);
             this.txtMatKhau.Name = "txtMatKhau";
             this.txtMatKhau.PasswordChar = '*';
@@ -161,7 +161,7 @@
             //
             // lblKe
             //
-            this.lblKe.BackColor = System.Drawing.Color.FromArgb(255, 193, 7);
+            this.lblKe.BackColor = System.Drawing.Color.FromArgb(21, 101, 232);
             this.lblKe.Location = new System.Drawing.Point(268, 232);
             this.lblKe.Name = "lblKe";
             this.lblKe.Size = new System.Drawing.Size(344, 3);
@@ -237,7 +237,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.lblChao);
             this.Controls.Add(this.pnlTrai);
-            this.Font = new System.Drawing.Font("Tahoma", 8.25F);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -274,14 +274,14 @@
         private System.Windows.Forms.ToolStripStatusLabel tsslSanSang;
         private System.Windows.Forms.ToolStripStatusLabel tsslPhu;
 
-        // Nền gradient cho panel trái (xanh ngọc -> tím)
+        // Nền gradient cho panel trái (navy -> xanh dương)
         private void pnlTrai_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
         {
             if (this.pnlTrai.Width <= 0 || this.pnlTrai.Height <= 0) return;
             using (System.Drawing.Drawing2D.LinearGradientBrush br = new System.Drawing.Drawing2D.LinearGradientBrush(
                 this.pnlTrai.ClientRectangle,
-                System.Drawing.Color.FromArgb(0, 121, 140),
-                System.Drawing.Color.FromArgb(106, 76, 147),
+                System.Drawing.Color.FromArgb(16, 33, 76),
+                System.Drawing.Color.FromArgb(30, 92, 184),
                 90f))
             {
                 e.Graphics.FillRectangle(br, this.pnlTrai.ClientRectangle);
@@ -325,10 +325,10 @@
                         System.Drawing.Color c;
                         switch (MauAo[y][x])
                         {
-                            case 'K': c = System.Drawing.Color.FromArgb(0, 48, 54); break;
-                            case 'B': c = System.Drawing.Color.FromArgb(224, 242, 241); break;
+                            case 'K': c = System.Drawing.Color.FromArgb(16, 33, 76); break;
+                            case 'B': c = System.Drawing.Color.FromArgb(219, 234, 254); break;
                             case 'H': c = System.Drawing.Color.White; break;
-                            case 'S': c = System.Drawing.Color.FromArgb(150, 200, 200); break;
+                            case 'S': c = System.Drawing.Color.FromArgb(147, 180, 230); break;
                             default: continue;
                         }
                         using (System.Drawing.SolidBrush br = new System.Drawing.SolidBrush(c))

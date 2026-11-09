@@ -54,8 +54,8 @@ namespace QuanLyBanQuanAo.GUI
             Label lblTieuDe = new Label
             {
                 Text = "HÓA ĐƠN NHẬP HÀNG",
-                Font = new Font("Arial", 15, FontStyle.Bold),
-                ForeColor = Color.DarkSlateBlue,
+                Font = new Font("Segoe UI", 15, FontStyle.Bold),
+                ForeColor = Theme.PrimaryDark,
                 Location = new Point(15, 8),
                 AutoSize = true
             };
@@ -65,7 +65,7 @@ namespace QuanLyBanQuanAo.GUI
             GroupBox gbChung = new GroupBox
             {
                 Text = "Thông tin chung hóa đơn nhập",
-                Font = new Font("Arial", 9.5f, FontStyle.Regular),
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Regular),
                 Location = new Point(15, 38),
                 Size = new Size(1010, 140)
             };
@@ -108,7 +108,7 @@ namespace QuanLyBanQuanAo.GUI
             GroupBox gbHang = new GroupBox
             {
                 Text = "Thông tin mặt hàng nhập (Tự động cập nhật Giá bán = 110% Giá nhập)",
-                Font = new Font("Arial", 9.5f, FontStyle.Regular),
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Regular),
                 Location = new Point(15, 184),
                 Size = new Size(1010, 155)
             };
@@ -148,7 +148,7 @@ namespace QuanLyBanQuanAo.GUI
             gbHang.Controls.Add(txtDonGiaNhap);
 
             ThemNhan(gbHang, "Giá bán (110%):", 425, 68);
-            txtGiaBanDuKien = new TextBox { Location = new Point(535, 65), Width = 120, ReadOnly = true, TextAlign = HorizontalAlignment.Right, BackColor = Color.MistyRose, ForeColor = Color.DarkRed, Font = new Font("Arial", 9.5f, FontStyle.Bold) };
+            txtGiaBanDuKien = new TextBox { Location = new Point(535, 65), Width = 120, ReadOnly = true, TextAlign = HorizontalAlignment.Right, BackColor = Theme.PrimaryLight, ForeColor = Theme.PrimaryDark, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             gbHang.Controls.Add(txtGiaBanDuKien);
 
             ThemNhan(gbHang, "Giảm giá %:", 680, 68);
@@ -157,7 +157,7 @@ namespace QuanLyBanQuanAo.GUI
             gbHang.Controls.Add(nudGiamGia);
 
             ThemNhan(gbHang, "Thành tiền:", 20, 108);
-            txtThanhTien = new TextBox { Location = new Point(105, 105), Width = 160, ReadOnly = true, TextAlign = HorizontalAlignment.Right, BackColor = Color.LightYellow, Font = new Font("Arial", 10, FontStyle.Bold) };
+            txtThanhTien = new TextBox { Location = new Point(105, 105), Width = 160, ReadOnly = true, TextAlign = HorizontalAlignment.Right, BackColor = Theme.FocusBack, Font = new Font("Segoe UI", 10, FontStyle.Bold) };
             gbHang.Controls.Add(txtThanhTien);
 
             btnThemHang = new Button
@@ -165,9 +165,9 @@ namespace QuanLyBanQuanAo.GUI
                 Text = "+ Thêm vào HĐN",
                 Location = new Point(300, 103),
                 Size = new Size(150, 32),
-                BackColor = Color.FromArgb(13, 148, 136),
+                BackColor = Theme.Success,
                 ForeColor = Color.White,
-                Font = new Font("Arial", 9.5f, FontStyle.Bold)
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold)
             };
             btnThemHang.Click += btnThemHang_Click;
             gbHang.Controls.Add(btnThemHang);
@@ -195,9 +195,9 @@ namespace QuanLyBanQuanAo.GUI
                 Size = new Size(200, 26),
                 ReadOnly = true,
                 TextAlign = HorizontalAlignment.Right,
-                BackColor = Color.Ivory,
-                ForeColor = Color.Crimson,
-                Font = new Font("Arial", 11, FontStyle.Bold)
+                BackColor = Theme.FocusBack,
+                ForeColor = Theme.PrimaryDark,
+                Font = new Font("Segoe UI", 11, FontStyle.Bold)
             };
             this.Controls.Add(txtTongTien);
 
@@ -237,7 +237,7 @@ namespace QuanLyBanQuanAo.GUI
 
         private void ThemNhan(Control parent, string text, int x, int y)
         {
-            Label lbl = new Label { Text = text, Location = new Point(x, y), AutoSize = true, Font = new Font("Arial", 9.5f) };
+            Label lbl = new Label { Text = text, Location = new Point(x, y), AutoSize = true, Font = new Font("Segoe UI", 9.5f) };
             parent.Controls.Add(lbl);
         }
 
@@ -248,7 +248,7 @@ namespace QuanLyBanQuanAo.GUI
                 Text = text,
                 Location = new Point(x, y),
                 Size = new Size(100, 32),
-                Font = new Font("Arial", 9, FontStyle.Bold)
+                Font = new Font("Segoe UI", 9, FontStyle.Bold)
             };
             btn.Click += onClick;
             return btn;

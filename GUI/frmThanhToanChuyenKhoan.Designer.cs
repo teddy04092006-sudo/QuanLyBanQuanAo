@@ -49,7 +49,7 @@
             //
             // pnlTieuDe
             //
-            this.pnlTieuDe.BackColor = System.Drawing.Color.FromArgb(0, 77, 92);
+            this.pnlTieuDe.BackColor = System.Drawing.Color.FromArgb(16, 33, 76);
             this.pnlTieuDe.Controls.Add(this.lblTieuDe);
             this.pnlTieuDe.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTieuDe.Location = new System.Drawing.Point(0, 0);
@@ -61,7 +61,7 @@
             //
             this.lblTieuDe.BackColor = System.Drawing.Color.Transparent;
             this.lblTieuDe.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTieuDe.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
@@ -183,7 +183,7 @@
             //
             // txtSoTien
             //
-            this.txtSoTien.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
+            this.txtSoTien.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             this.txtSoTien.Location = new System.Drawing.Point(110, 122);
             this.txtSoTien.Name = "txtSoTien";
             this.txtSoTien.ReadOnly = true;
