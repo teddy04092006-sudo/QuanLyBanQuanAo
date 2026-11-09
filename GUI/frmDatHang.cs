@@ -50,6 +50,8 @@ namespace QuanLyBanQuanAo.GUI
                 dtGioHang.Columns.Add("ThanhTien", typeof(double));
             }
             dgvGioHang.DataSource = dtGioHang;
+            UI.Headers(dgvGioHang, "Mã", "Tên quần áo", "Kích cỡ", "Màu sắc", "SL", "Đơn giá", "Thành tiền");
+            UI.Format(dgvGioHang, "N0", 5, 6);
             TaoNutXoaGioHang();
             CapNhatTongTien();                                  // giỏ có thể đã có hàng từ form xem sản phẩm
             this.Activated += delegate { CapNhatTongTien(); };  // quay lại form này thì cập nhật lại tổng tiền
@@ -67,6 +69,10 @@ namespace QuanLyBanQuanAo.GUI
                 sql += " AND qa.MaLoai = N'" + maLoai + "'";
             }
             dgvSanPham.DataSource = dtBase.DocBang(sql);
+            UI.Headers(dgvSanPham, "Mã", "Tên quần áo", "Loại", "Chất liệu", "Kích cỡ", "Màu sắc", "Đơn giá", "Tồn", "Ảnh", "Ghi chú");
+            UI.Format(dgvSanPham, "N0", 6);
+            dgvSanPham.Columns["Anh"].Visible = false;
+            dgvSanPham.Columns["GhiChu"].Visible = false;
         }
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -199,32 +205,10 @@ namespace QuanLyBanQuanAo.GUI
             CapNhatTongTien();
         }
         // ---------------- Xóa sản phẩm khỏi giỏ hàng (nút tạo bằng code, nằm dưới bảng giỏ hàng)
-        private Button btnXoaSP, btnXoaHet;
+
 
         private void TaoNutXoaGioHang()
         {
-            int cao = Math.Max(30, dgvSanPham.Top - dgvGioHang.Bottom - 8);
-            int rong = btnThemVaoGio.Width;
-
-            btnXoaHet = new Button();
-            btnXoaHet.Name = "btnXoaHet";
-            btnXoaHet.Text = "Xóa hết giỏ";
-            btnXoaHet.Size = new Size(rong, cao);
-            btnXoaHet.Location = new Point(dgvGioHang.Right - rong, dgvGioHang.Bottom + 4);
-            btnXoaHet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXoaHet.Click += btnXoaHet_Click;
-
-            btnXoaSP = new Button();
-            btnXoaSP.Name = "btnXoaSP";
-            btnXoaSP.Text = "Xóa sản phẩm";
-            btnXoaSP.Size = new Size(rong, cao);
-            btnXoaSP.Location = new Point(btnXoaHet.Left - rong - 8, dgvGioHang.Bottom + 4);
-            btnXoaSP.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnXoaSP.Click += btnXoaSP_Click;
-
-            this.Controls.Add(btnXoaSP);
-            this.Controls.Add(btnXoaHet);
-
             // nhấn phím Delete trên bảng giỏ hàng cũng xóa dòng đang chọn
             dgvGioHang.KeyDown += delegate (object s, KeyEventArgs ke)
             {
@@ -289,18 +273,15 @@ namespace QuanLyBanQuanAo.GUI
             lblGiamGia.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             lblGiamGia.ForeColor = Theme.Primary;
             lblGiamGia.UseMnemonic = false;
-            lblGiamGia.Location = new Point(label3.Left, txtTongTien.Bottom + 4);
-            lblGiamGia.Size = new Size(txtTongTien.Right - label3.Left, 40);
-            this.Controls.Add(lblGiamGia);
+            lblGiamGia.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblGiamGia.Location = new Point(label3.Left, txtTongTien.Bottom + 6);
+            lblGiamGia.Size = new Size(grpThanhToan.Left - label3.Left - 16, 44);
+            grpGioHang.Controls.Add(lblGiamGia);
 
             banner = new BannerThanThiet();
-            int cao = banner.Height;
-            foreach (Control c in this.Controls) c.Top += cao;   // nhường chỗ cho banner ở trên cùng
-
-            banner.Location = new Point(0, 0);
-            banner.Width = this.ClientSize.Width;
-            banner.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            banner.Dock = DockStyle.Top;
             this.Controls.Add(banner);
+            banner.SendToBack();
         }
 
         /// <summary>Tra số đơn đã đặt của số điện thoại đang nhập -> cập nhật banner, % giảm và tổng tiền.</summary>

@@ -136,6 +136,34 @@ namespace QuanLyBanQuanAo.GUI
             {
                 b.BackColor = b.Enabled ? mau : mauTat;
             };
+
+            // Bo tròn góc nút (tự cập nhật khi đổi kích thước)
+            BoGoc(b, 8);
+            b.SizeChanged += delegate { BoGoc(b, 8); };
+        }
+
+        /// <summary>Bo tròn góc cho một control bằng Region.</summary>
+        public static void BoGoc(Control c, int r)
+        {
+            if (c.Width <= 0 || c.Height <= 0) return;
+            using (GraphicsPath gp = TaoDuongBoGoc(new Rectangle(0, 0, c.Width, c.Height), r))
+            {
+                Region old = c.Region;
+                c.Region = new Region(gp);
+                if (old != null) old.Dispose();
+            }
+        }
+
+        public static GraphicsPath TaoDuongBoGoc(Rectangle rc, int r)
+        {
+            int d = r * 2;
+            GraphicsPath gp = new GraphicsPath();
+            gp.AddArc(rc.X, rc.Y, d, d, 180, 90);
+            gp.AddArc(rc.Right - d, rc.Y, d, d, 270, 90);
+            gp.AddArc(rc.Right - d, rc.Bottom - d, d, d, 0, 90);
+            gp.AddArc(rc.X, rc.Bottom - d, d, d, 90, 90);
+            gp.CloseFigure();
+            return gp;
         }
 
         // ---------------------------------------------------------------- bảng dữ liệu
@@ -148,7 +176,7 @@ namespace QuanLyBanQuanAo.GUI
             g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
 
             // dòng tiêu đề cột: nền xanh rất nhạt, chữ navy đậm (giống bảng ở trang web)
-            Color nenDau = Color.FromArgb(232, 239, 250);
+            Color nenDau = Color.FromArgb(222, 233, 249);
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             g.ColumnHeadersDefaultCellStyle.BackColor = nenDau;
             g.ColumnHeadersDefaultCellStyle.ForeColor = PrimaryDark;
@@ -163,13 +191,20 @@ namespace QuanLyBanQuanAo.GUI
             g.DefaultCellStyle.SelectionForeColor = PrimaryDark;
             g.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
             g.AlternatingRowsDefaultCellStyle.BackColor = RowAlt;
-            g.RowTemplate.Height = 28;
+            g.RowTemplate.Height = 32;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.ColumnHeadersHeight = 38;
+            g.AllowUserToResizeRows = false;
+            g.RowHeadersVisible = false;
         }
 
         // ---------------------------------------------------------------- khung nhóm
         private static void StyleGroup(GroupBox gb)
         {
             gb.ForeColor = PrimaryDark;
+            gb.BackColor = Color.White;
+            gb.Paint -= VeKhungThe;
+            gb.Paint += VeKhungThe;
             // ô nhập bên trong vẫn chữ tối cho dễ đọc (ForeColor của GroupBox là thuộc tính được thừa kế)
             foreach (Control c in gb.Controls)
             {
@@ -178,6 +213,30 @@ namespace QuanLyBanQuanAo.GUI
             }
             gb.ControlAdded -= GroupControlAdded;
             gb.ControlAdded += GroupControlAdded;
+        }
+
+        // Vẽ khung thẻ: viền xanh nhạt bo góc + thanh nhấn xanh bên trái tiêu đề
+        private static void VeKhungThe(object sender, PaintEventArgs e)
+        {
+            GroupBox gb = (GroupBox)sender;
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.Clear(Color.White);
+            Rectangle rc = new Rectangle(0, 10, gb.Width - 1, gb.Height - 11);
+            using (GraphicsPath gp = TaoDuongBoGoc(rc, 10))
+            using (Pen pen = new Pen(Border, 1.2f))
+                g.DrawPath(pen, gp);
+            if (!string.IsNullOrEmpty(gb.Text))
+            {
+                using (Font fTieuDe = new Font(gb.Font, FontStyle.Bold))
+                {
+                    Size sz = TextRenderer.MeasureText(gb.Text, fTieuDe);
+                    Rectangle nen = new Rectangle(14, 0, sz.Width + 14, 22);
+                    using (SolidBrush br = new SolidBrush(Color.White)) g.FillRectangle(br, nen);
+                    using (SolidBrush br = new SolidBrush(Accent)) g.FillRectangle(br, 14, 4, 4, 14);
+                    TextRenderer.DrawText(g, gb.Text, fTieuDe, new Point(22, 1), PrimaryDark);
+                }
+            }
         }
 
         private static void GroupControlAdded(object sender, ControlEventArgs e)
