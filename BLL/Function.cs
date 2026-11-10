@@ -19,6 +19,10 @@ namespace QuanLyBanQuanAo.BLL
         public const string DiaChiShop = "Địa chỉ: Đại học Giao thông Vận tải, Hà Nội";
         public const string DienThoaiShop = "Điện thoại: 0900 000 000";
 
+        // Khách vãng lai: 1 dòng khách dùng chung cho mọi hóa đơn bán tại quầy (không lưu họ tên, SĐT)
+        public const string MaKhachVangLai = "KVL";
+        public const string TenKhachVangLai = "Khách vãng lai";
+
         // ====== THÔNG TIN TÀI KHOẢN NHẬN TIỀN (dùng để tạo mã QR VietQR + in lên hóa đơn) ======
         // MaNganHangQR: mã/tên viết tắt ngân hàng theo VietQR, ví dụ: VCB, TCB, MB, ACB, BIDV, VPB, TPB, CTG, STB...
         public const string MaNganHangQR = "NCB";

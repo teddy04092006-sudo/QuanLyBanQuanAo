@@ -345,6 +345,7 @@ namespace QuanLyBanQuanAo.GUI
                                FROM tblKhach k
                                INNER JOIN tblHDBan h ON k.MaKhach = h.MaKhach
                                WHERE h.TrangThai = N'Đã thanh toán' 
+                                 AND k.MaKhach <> N'KVL'   -- bỏ khách vãng lai (không phải 1 người cụ thể)
                                  AND h.NgayBan >= @dauNam AND h.NgayBan < @cuoiNam
                                GROUP BY k.MaKhach, k.TenKhach, k.DienThoai, k.DiaChi
                                ORDER BY TongTienMua DESC";

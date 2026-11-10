@@ -45,6 +45,12 @@ namespace QuanLyBanQuanAo.GUI
             this.cboLoaiThoiTrang = new System.Windows.Forms.ComboBox();
             this.cboChatLieu = new System.Windows.Forms.ComboBox();
             this.cboKichCo = new System.Windows.Forms.ComboBox();
+            this.cboMua = new System.Windows.Forms.ComboBox();
+            this.cboDoiTuong = new System.Windows.Forms.ComboBox();
+            this.cboNoiSanXuat = new System.Windows.Forms.ComboBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
@@ -69,7 +75,7 @@ namespace QuanLyBanQuanAo.GUI
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(204, 29);
+            this.label1.Location = new System.Drawing.Point(30, 45);
             this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(126, 25);
@@ -79,7 +85,7 @@ namespace QuanLyBanQuanAo.GUI
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(196, 90);
+            this.label2.Location = new System.Drawing.Point(30, 125);
             this.label2.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(133, 25);
@@ -89,7 +95,7 @@ namespace QuanLyBanQuanAo.GUI
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(224, 160);
+            this.label3.Location = new System.Drawing.Point(600, 125);
             this.label3.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(94, 25);
@@ -99,7 +105,7 @@ namespace QuanLyBanQuanAo.GUI
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(164, 235);
+            this.label4.Location = new System.Drawing.Point(600, 205);
             this.label4.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(174, 25);
@@ -109,7 +115,7 @@ namespace QuanLyBanQuanAo.GUI
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(232, 296);
+            this.label5.Location = new System.Drawing.Point(600, 285);
             this.label5.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(99, 25);
@@ -119,7 +125,7 @@ namespace QuanLyBanQuanAo.GUI
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(220, 364);
+            this.label6.Location = new System.Drawing.Point(600, 365);
             this.label6.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(112, 25);
@@ -130,7 +136,7 @@ namespace QuanLyBanQuanAo.GUI
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(243, 425);
+            this.label7.Location = new System.Drawing.Point(600, 445);
             this.label7.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(90, 25);
@@ -139,92 +145,92 @@ namespace QuanLyBanQuanAo.GUI
             // 
             // txtMaQuanAo
             // 
-            this.txtMaQuanAo.Location = new System.Drawing.Point(363, 15);
+            this.txtMaQuanAo.Location = new System.Drawing.Point(235, 40);
             this.txtMaQuanAo.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtMaQuanAo.Name = "txtMaQuanAo";
-            this.txtMaQuanAo.Size = new System.Drawing.Size(460, 31);
+            this.txtMaQuanAo.Size = new System.Drawing.Size(330, 31);
             this.txtMaQuanAo.TabIndex = 7;
             // 
             // txtTenQuanAo
             // 
-            this.txtTenQuanAo.Location = new System.Drawing.Point(363, 85);
+            this.txtTenQuanAo.Location = new System.Drawing.Point(235, 120);
             this.txtTenQuanAo.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtTenQuanAo.Name = "txtTenQuanAo";
-            this.txtTenQuanAo.Size = new System.Drawing.Size(460, 31);
+            this.txtTenQuanAo.Size = new System.Drawing.Size(330, 31);
             this.txtTenQuanAo.TabIndex = 8;
             // 
             // txtMauSac
             // 
-            this.txtMauSac.Location = new System.Drawing.Point(363, 154);
+            this.txtMauSac.Location = new System.Drawing.Point(800, 120);
             this.txtMauSac.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtMauSac.Name = "txtMauSac";
-            this.txtMauSac.Size = new System.Drawing.Size(460, 31);
+            this.txtMauSac.Size = new System.Drawing.Size(235, 31);
             this.txtMauSac.TabIndex = 9;
             // 
             // txtSoLuong
             // 
-            this.txtSoLuong.Location = new System.Drawing.Point(363, 221);
+            this.txtSoLuong.Location = new System.Drawing.Point(800, 200);
             this.txtSoLuong.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtSoLuong.Name = "txtSoLuong";
-            this.txtSoLuong.Size = new System.Drawing.Size(460, 31);
+            this.txtSoLuong.Size = new System.Drawing.Size(235, 31);
             this.txtSoLuong.TabIndex = 10;
             // 
             // txtDonGiaNhap
             // 
-            this.txtDonGiaNhap.Location = new System.Drawing.Point(363, 290);
+            this.txtDonGiaNhap.Location = new System.Drawing.Point(800, 280);
             this.txtDonGiaNhap.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtDonGiaNhap.Name = "txtDonGiaNhap";
-            this.txtDonGiaNhap.Size = new System.Drawing.Size(460, 31);
+            this.txtDonGiaNhap.Size = new System.Drawing.Size(235, 31);
             this.txtDonGiaNhap.TabIndex = 11;
             // 
             // txtDonGiaBan
             // 
-            this.txtDonGiaBan.Location = new System.Drawing.Point(363, 358);
+            this.txtDonGiaBan.Location = new System.Drawing.Point(800, 360);
             this.txtDonGiaBan.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtDonGiaBan.Name = "txtDonGiaBan";
-            this.txtDonGiaBan.Size = new System.Drawing.Size(460, 31);
+            this.txtDonGiaBan.Size = new System.Drawing.Size(235, 31);
             this.txtDonGiaBan.TabIndex = 12;
             // 
             // txtGhiChu
             // 
-            this.txtGhiChu.Location = new System.Drawing.Point(363, 411);
+            this.txtGhiChu.Location = new System.Drawing.Point(800, 440);
             this.txtGhiChu.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.txtGhiChu.Multiline = true;
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.Size = new System.Drawing.Size(460, 35);
+            this.txtGhiChu.Size = new System.Drawing.Size(235, 35);
             this.txtGhiChu.TabIndex = 13;
             // 
             // cboLoaiThoiTrang
             // 
             this.cboLoaiThoiTrang.FormattingEnabled = true;
-            this.cboLoaiThoiTrang.Location = new System.Drawing.Point(363, 478);
+            this.cboLoaiThoiTrang.Location = new System.Drawing.Point(235, 200);
             this.cboLoaiThoiTrang.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.cboLoaiThoiTrang.Name = "cboLoaiThoiTrang";
-            this.cboLoaiThoiTrang.Size = new System.Drawing.Size(460, 33);
+            this.cboLoaiThoiTrang.Size = new System.Drawing.Size(330, 33);
             this.cboLoaiThoiTrang.TabIndex = 14;
             // 
             // cboChatLieu
             // 
             this.cboChatLieu.FormattingEnabled = true;
-            this.cboChatLieu.Location = new System.Drawing.Point(363, 556);
+            this.cboChatLieu.Location = new System.Drawing.Point(235, 280);
             this.cboChatLieu.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.cboChatLieu.Name = "cboChatLieu";
-            this.cboChatLieu.Size = new System.Drawing.Size(460, 33);
+            this.cboChatLieu.Size = new System.Drawing.Size(330, 33);
             this.cboChatLieu.TabIndex = 15;
             // 
             // cboKichCo
             // 
             this.cboKichCo.FormattingEnabled = true;
-            this.cboKichCo.Location = new System.Drawing.Point(363, 619);
+            this.cboKichCo.Location = new System.Drawing.Point(800, 40);
             this.cboKichCo.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.cboKichCo.Name = "cboKichCo";
-            this.cboKichCo.Size = new System.Drawing.Size(460, 33);
+            this.cboKichCo.Size = new System.Drawing.Size(235, 33);
             this.cboKichCo.TabIndex = 16;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(136, 482);
+            this.label8.Location = new System.Drawing.Point(30, 205);
             this.label8.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(199, 25);
@@ -234,7 +240,7 @@ namespace QuanLyBanQuanAo.GUI
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(181, 561);
+            this.label9.Location = new System.Drawing.Point(30, 285);
             this.label9.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(150, 25);
@@ -244,12 +250,72 @@ namespace QuanLyBanQuanAo.GUI
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(213, 625);
+            this.label10.Location = new System.Drawing.Point(600, 45);
             this.label10.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(108, 25);
             this.label10.TabIndex = 19;
             this.label10.Text = "Chọn size";
+            // 
+            // cboMua
+            // 
+            this.cboMua.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMua.FormattingEnabled = true;
+            this.cboMua.Location = new System.Drawing.Point(235, 360);
+            this.cboMua.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            this.cboMua.Name = "cboMua";
+            this.cboMua.Size = new System.Drawing.Size(330, 33);
+            this.cboMua.TabIndex = 32;
+            // 
+            // cboDoiTuong
+            // 
+            this.cboDoiTuong.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDoiTuong.FormattingEnabled = true;
+            this.cboDoiTuong.Location = new System.Drawing.Point(235, 440);
+            this.cboDoiTuong.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            this.cboDoiTuong.Name = "cboDoiTuong";
+            this.cboDoiTuong.Size = new System.Drawing.Size(330, 33);
+            this.cboDoiTuong.TabIndex = 33;
+            // 
+            // cboNoiSanXuat
+            // 
+            this.cboNoiSanXuat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboNoiSanXuat.FormattingEnabled = true;
+            this.cboNoiSanXuat.Location = new System.Drawing.Point(235, 520);
+            this.cboNoiSanXuat.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
+            this.cboNoiSanXuat.Name = "cboNoiSanXuat";
+            this.cboNoiSanXuat.Size = new System.Drawing.Size(330, 33);
+            this.cboNoiSanXuat.TabIndex = 34;
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(30, 365);
+            this.label11.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(150, 25);
+            this.label11.TabIndex = 35;
+            this.label11.Text = "Chọn mùa";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(30, 445);
+            this.label12.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(150, 25);
+            this.label12.TabIndex = 36;
+            this.label12.Text = "Chọn đối tượng";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(30, 525);
+            this.label13.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(150, 25);
+            this.label13.TabIndex = 37;
+            this.label13.Text = "Chọn nơi sản xuất";
             // 
             // picAnh
             // 
@@ -354,6 +420,12 @@ namespace QuanLyBanQuanAo.GUI
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.label13);
+            this.groupBox1.Controls.Add(this.label12);
+            this.groupBox1.Controls.Add(this.label11);
+            this.groupBox1.Controls.Add(this.cboNoiSanXuat);
+            this.groupBox1.Controls.Add(this.cboDoiTuong);
+            this.groupBox1.Controls.Add(this.cboMua);
             this.groupBox1.Controls.Add(this.btnThoat);
             this.groupBox1.Controls.Add(this.btnExcel);
             this.groupBox1.Controls.Add(this.btnBoQua);
@@ -444,6 +516,12 @@ namespace QuanLyBanQuanAo.GUI
         private System.Windows.Forms.ComboBox cboLoaiThoiTrang;
         private System.Windows.Forms.ComboBox cboChatLieu;
         private System.Windows.Forms.ComboBox cboKichCo;
+        private System.Windows.Forms.ComboBox cboMua;
+        private System.Windows.Forms.ComboBox cboDoiTuong;
+        private System.Windows.Forms.ComboBox cboNoiSanXuat;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label10;

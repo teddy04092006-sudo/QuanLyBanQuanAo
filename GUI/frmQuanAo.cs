@@ -40,6 +40,9 @@ namespace QuanLyBanQuanAo.GUI
             // Đổ dữ liệu vào ComboBox Loại thời trang và Chất liệu
             func.FillCombo("SELECT MaLoai, TenLoai FROM tblLoaiThoiTrang", cboLoaiThoiTrang, "MaLoai", "TenLoai");
             func.FillCombo("SELECT MaChatLieu, TenChatLieu FROM tblChatLieu", cboChatLieu, "MaChatLieu", "TenChatLieu");
+            func.FillCombo("SELECT MaMua, TenMua FROM tblMua", cboMua, "MaMua", "TenMua");
+            func.FillCombo("SELECT MaDoiTuong, TenDoiTuong FROM tblDoiTuong", cboDoiTuong, "MaDoiTuong", "TenDoiTuong");
+            func.FillCombo("SELECT MaNSX, TenNSX FROM tblNoiSanXuat", cboNoiSanXuat, "MaNSX", "TenNSX");
 
             cboKichCo.Items.Clear();
             cboKichCo.Items.AddRange(new string[] { "S", "M", "L", "XL", "XXL" });
@@ -63,10 +66,14 @@ namespace QuanLyBanQuanAo.GUI
         private void LoadDataGridView()
         {
             string sql = @"SELECT qa.MaQuanAo, qa.TenQuanAo, l.TenLoai, cl.TenChatLieu, 
-                                  qa.KichCo, qa.MauSac, qa.SoLuong, qa.DonGiaNhap, qa.DonGiaBan, qa.Anh, qa.GhiChu
+                                  qa.KichCo, qa.MauSac, qa.SoLuong, qa.DonGiaNhap, qa.DonGiaBan, qa.Anh, qa.GhiChu,
+                                  m.TenMua, dt.TenDoiTuong, nsx.TenNSX
                            FROM tblQuanAo qa
                            INNER JOIN tblLoaiThoiTrang l ON qa.MaLoai = l.MaLoai
-                           INNER JOIN tblChatLieu cl ON qa.MaChatLieu = cl.MaChatLieu";
+                           INNER JOIN tblChatLieu cl ON qa.MaChatLieu = cl.MaChatLieu
+                           LEFT JOIN tblMua m ON qa.MaMua = m.MaMua
+                           LEFT JOIN tblDoiTuong dt ON qa.MaDoiTuong = dt.MaDoiTuong
+                           LEFT JOIN tblNoiSanXuat nsx ON qa.MaNSX = nsx.MaNSX";
             dgvQuanAo.DataSource = dtBase.DocBang(sql);
             dgvQuanAo.Columns[0].HeaderText = "Mã Quần Áo";
             dgvQuanAo.Columns[1].HeaderText = "Tên Quần Áo";
@@ -79,6 +86,9 @@ namespace QuanLyBanQuanAo.GUI
             dgvQuanAo.Columns[8].HeaderText = "Giá Bán";
             dgvQuanAo.Columns[9].HeaderText = "File Ảnh";
             dgvQuanAo.Columns[10].HeaderText = "Ghi Chú";
+            dgvQuanAo.Columns[11].HeaderText = "Mùa";
+            dgvQuanAo.Columns[12].HeaderText = "Đối Tượng";
+            dgvQuanAo.Columns[13].HeaderText = "Nơi Sản Xuất";
         }
 
         private void ResetValues()
@@ -88,6 +98,9 @@ namespace QuanLyBanQuanAo.GUI
             cboLoaiThoiTrang.SelectedIndex = -1;
             cboChatLieu.SelectedIndex = -1;
             cboKichCo.SelectedIndex = -1;
+            cboMua.SelectedIndex = -1;
+            cboDoiTuong.SelectedIndex = -1;
+            cboNoiSanXuat.SelectedIndex = -1;
             txtMauSac.Text = "";
             txtSoLuong.Text = "0";
             txtDonGiaNhap.Text = "0";
@@ -132,6 +145,9 @@ namespace QuanLyBanQuanAo.GUI
             txtDonGiaBan.Text = dgvQuanAo.CurrentRow.Cells[8].Value.ToString();
             fileAnh = dgvQuanAo.CurrentRow.Cells[9].Value.ToString();
             txtGhiChu.Text = dgvQuanAo.CurrentRow.Cells[10].Value.ToString();
+            ChonTheoTen(cboMua, dgvQuanAo.CurrentRow.Cells[11].Value);
+            ChonTheoTen(cboDoiTuong, dgvQuanAo.CurrentRow.Cells[12].Value);
+            ChonTheoTen(cboNoiSanXuat, dgvQuanAo.CurrentRow.Cells[13].Value);
 
             string duongDanAnh = Application.StartupPath + "\\Images\\QuanAo\\" + fileAnh;
             HienThiAnh(duongDanAnh);
@@ -144,6 +160,13 @@ namespace QuanLyBanQuanAo.GUI
                 btnThemMoi.Enabled = false;
                 btnLuu.Enabled = false;
             }
+        }
+
+        // Chọn đúng dòng trong ô chọn theo tên hiển thị; sản phẩm cũ chưa có dữ liệu thì để trống
+        private void ChonTheoTen(ComboBox cbo, object giaTri)
+        {
+            string ten = (giaTri == null || giaTri == DBNull.Value) ? "" : giaTri.ToString();
+            cbo.SelectedIndex = ten == "" ? -1 : cbo.FindStringExact(ten);
         }
 
         // Chọn ảnh sản phẩm từ máy tính và tự động copy vào thư mục dự án
@@ -209,9 +232,10 @@ namespace QuanLyBanQuanAo.GUI
         {
             if (txtMaQuanAo.Text.Trim() == "" || txtTenQuanAo.Text.Trim() == "" ||
                 cboLoaiThoiTrang.SelectedValue == null || cboChatLieu.SelectedValue == null ||
+                cboMua.SelectedValue == null || cboDoiTuong.SelectedValue == null || cboNoiSanXuat.SelectedValue == null ||
                 cboKichCo.Text.Trim() == "")
             {
-                MessageBox.Show("Bạn phải nhập đầy đủ Mã, Tên, Loại thời trang, Chất liệu và Kích cỡ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Bạn phải nhập đầy đủ Mã, Tên, Loại thời trang, Chất liệu, Mùa, Đối tượng, Nơi sản xuất và Kích cỡ!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -231,26 +255,35 @@ namespace QuanLyBanQuanAo.GUI
                     return;
                 }
 
-                string sqlInsert = string.Format(@"INSERT INTO tblQuanAo VALUES(N'{0}', N'{1}', N'{2}', N'{3}', N'{4}', N'{5}', {6}, {7}, {8}, N'{9}', N'{10}')",
-                    txtMaQuanAo.Text.Trim(), txtTenQuanAo.Text.Trim(),
-                    cboLoaiThoiTrang.SelectedValue.ToString(), cboChatLieu.SelectedValue.ToString(),
-                    cboKichCo.Text, txtMauSac.Text.Trim(),
-                    soLuong, giaNhap, giaBan, fileAnh, txtGhiChu.Text.Trim());
+                string sqlInsert = @"INSERT INTO tblQuanAo(MaQuanAo, TenQuanAo, MaLoai, MaChatLieu, KichCo, MauSac,
+                                                          SoLuong, DonGiaNhap, DonGiaBan, Anh, GhiChu, MaMua, MaDoiTuong, MaNSX)
+                                     VALUES(@ma, @ten, @loai, @cl, @size, @mau, @sl, @gn, @gb, @anh, @gc, @mua, @dt, @nsx)";
 
-                if (!dtBase.CapNhatDuLieu(sqlInsert)) return;
+                if (!dtBase.CapNhatDuLieu(sqlInsert,
+                    DataProcesser.P("@ma", txtMaQuanAo.Text.Trim()), DataProcesser.P("@ten", txtTenQuanAo.Text.Trim()),
+                    DataProcesser.P("@loai", cboLoaiThoiTrang.SelectedValue.ToString()), DataProcesser.P("@cl", cboChatLieu.SelectedValue.ToString()),
+                    DataProcesser.P("@size", cboKichCo.Text), DataProcesser.P("@mau", txtMauSac.Text.Trim()),
+                    DataProcesser.P("@sl", soLuong), DataProcesser.P("@gn", giaNhap), DataProcesser.P("@gb", giaBan),
+                    DataProcesser.P("@anh", fileAnh), DataProcesser.P("@gc", txtGhiChu.Text.Trim()),
+                    DataProcesser.P("@mua", cboMua.SelectedValue.ToString()), DataProcesser.P("@dt", cboDoiTuong.SelectedValue.ToString()),
+                    DataProcesser.P("@nsx", cboNoiSanXuat.SelectedValue.ToString()))) return;
                 MessageBox.Show("Thêm sản phẩm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                string sqlUpdate = string.Format(@"UPDATE tblQuanAo SET TenQuanAo = N'{1}', MaLoai = N'{2}', MaChatLieu = N'{3}', 
-                                                   KichCo = N'{4}', MauSac = N'{5}', SoLuong = {6}, DonGiaNhap = {7}, DonGiaBan = {8}, 
-                                                   Anh = N'{9}', GhiChu = N'{10}' WHERE MaQuanAo = N'{0}'",
-                    txtMaQuanAo.Text.Trim(), txtTenQuanAo.Text.Trim(),
-                    cboLoaiThoiTrang.SelectedValue.ToString(), cboChatLieu.SelectedValue.ToString(),
-                    cboKichCo.Text, txtMauSac.Text.Trim(),
-                    soLuong, giaNhap, giaBan, fileAnh, txtGhiChu.Text.Trim());
+                string sqlUpdate = @"UPDATE tblQuanAo SET TenQuanAo = @ten, MaLoai = @loai, MaChatLieu = @cl,
+                                                   KichCo = @size, MauSac = @mau, SoLuong = @sl, DonGiaNhap = @gn, DonGiaBan = @gb,
+                                                   Anh = @anh, GhiChu = @gc, MaMua = @mua, MaDoiTuong = @dt, MaNSX = @nsx
+                                     WHERE MaQuanAo = @ma";
 
-                if (!dtBase.CapNhatDuLieu(sqlUpdate)) return;
+                if (!dtBase.CapNhatDuLieu(sqlUpdate,
+                    DataProcesser.P("@ma", txtMaQuanAo.Text.Trim()), DataProcesser.P("@ten", txtTenQuanAo.Text.Trim()),
+                    DataProcesser.P("@loai", cboLoaiThoiTrang.SelectedValue.ToString()), DataProcesser.P("@cl", cboChatLieu.SelectedValue.ToString()),
+                    DataProcesser.P("@size", cboKichCo.Text), DataProcesser.P("@mau", txtMauSac.Text.Trim()),
+                    DataProcesser.P("@sl", soLuong), DataProcesser.P("@gn", giaNhap), DataProcesser.P("@gb", giaBan),
+                    DataProcesser.P("@anh", fileAnh), DataProcesser.P("@gc", txtGhiChu.Text.Trim()),
+                    DataProcesser.P("@mua", cboMua.SelectedValue.ToString()), DataProcesser.P("@dt", cboDoiTuong.SelectedValue.ToString()),
+                    DataProcesser.P("@nsx", cboNoiSanXuat.SelectedValue.ToString()))) return;
                 MessageBox.Show("Cập nhật thông tin sản phẩm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
