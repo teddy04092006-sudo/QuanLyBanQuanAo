@@ -114,6 +114,9 @@
     <Compile Include="GUI\frmLichSuDonHang.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="GUI\frmLichSuDonHang.Designer.cs">
+      <DependentUpon>frmLichSuDonHang.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\frmLoaiThoiTrang.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -169,6 +172,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\frmDatHang.resx">
       <DependentUpon>frmDatHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\frmLichSuDonHang.resx">
+      <DependentUpon>frmLichSuDonHang.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="GUI\frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>

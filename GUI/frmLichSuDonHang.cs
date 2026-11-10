@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
@@ -12,9 +12,9 @@ namespace QuanLyBanQuanAo.GUI
     /// <summary>
     /// Lịch sử đơn hàng dành cho khách mua: nhập số điện thoại (đã dùng khi đặt hàng) để xem lại
     /// các đơn đã đặt, lọc theo trạng thái, bấm vào một đơn để xem chi tiết từng sản phẩm.
-    /// Chỉ đọc dữ liệu, không sửa/hủy đơn. Form viết thuần code (không dùng Designer).
+    /// Chỉ đọc dữ liệu, không sửa/hủy đơn. Giao diện nằm trong frmLichSuDonHang.Designer.cs (kéo thả được).
     /// </summary>
-    public class frmLichSuDonHang : Form
+    public partial class frmLichSuDonHang : Form
     {
         private readonly DataProcesser db = new DataProcesser();
         private readonly Function func = new Function();
@@ -23,25 +23,31 @@ namespace QuanLyBanQuanAo.GUI
         private const int KICH_THUOC_ANH = 54;     // ảnh đại diện trước mỗi dòng sản phẩm
         private const string COT_ANH = "colAnh";
 
-        private Label lblTieuDe, lblKetQua, lblInfo, lblTong;
-        private GroupBox gb;
-        private TextBox txtSDT;
-        private ComboBox cboTT;
-        private Button btnXem, btnDong;
-        private DataGridView dgvDon, dgvCT;
-
         // chỉ số cột của lưới đơn hàng (theo câu SELECT trong TraCuu)
         private const int C_MA = 0, C_NGAY = 1, C_HT = 2, C_TT = 3, C_TIEN = 4, C_GHICHU = 5, C_TEN = 6;
 
         public frmLichSuDonHang()
         {
-            this.Name = "frmLichSuDonHang";
-            this.Text = "Lịch sử đơn hàng";
-            this.ClientSize = new Size(960, 640);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            BuildUI();
+            InitializeComponent();
+
+            lblTieuDe.ForeColor = Theme.PrimaryDark;
+            lblKetQua.ForeColor = Theme.Success;
+            lblInfo.ForeColor = Theme.Primary;
+            lblTong.ForeColor = Theme.PrimaryDark;
+            dgvDon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dgvCT.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+
+            txtSDT.KeyPress += func.ChiNhapSoNguyen;
+            txtSDT.KeyDown += delegate (object s, KeyEventArgs e)
+            {
+                if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; TraCuu(); }
+            };
+            cboTT.SelectedIndex = 0;
+            cboTT.SelectedIndexChanged += delegate { if (txtSDT.Text.Trim() != "") TraCuu(); };
+            btnXem.Click += delegate { TraCuu(); };
+            btnDong.Click += delegate { this.Close(); };
+
             Theme.Apply(this);
-            this.SizeChanged += delegate { BoCuc(); };
             this.Load += frmLichSuDonHang_Load;
             this.FormClosed += delegate
             {
@@ -50,95 +56,9 @@ namespace QuanLyBanQuanAo.GUI
             };
         }
 
-        // ---------------------------------------------------------------- giao diện
-        private void BuildUI()
-        {
-            lblTieuDe = new Label();
-            lblTieuDe.Text = "LỊCH SỬ ĐƠN HÀNG CỦA BẠN";
-            lblTieuDe.Font = new Font("Segoe UI", 14, FontStyle.Bold);
-            lblTieuDe.ForeColor = Theme.PrimaryDark;
-            lblTieuDe.UseMnemonic = false;
-            Controls.Add(lblTieuDe);
-
-            gb = new GroupBox();
-            gb.Text = "Tra cứu đơn hàng";
-            Controls.Add(gb);
-
-            UI.Lbl(gb, "Số điện thoại", 15, 24, 95);
-            txtSDT = UI.Txt(gb, 115, 24, 160, false);
-            txtSDT.MaxLength = 10;
-            txtSDT.KeyPress += func.ChiNhapSoNguyen;
-            txtSDT.KeyDown += delegate (object s, KeyEventArgs e)
-            {
-                if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; TraCuu(); }
-            };
-
-            UI.Lbl(gb, "Trạng thái", 295, 24, 70);
-            cboTT = UI.Cbo(gb, 370, 24, 150);
-            cboTT.Items.AddRange(new object[] { "Tất cả", "Chờ xác nhận", "Đã thanh toán", "Đã hủy" });
-            cboTT.SelectedIndex = 0;
-            cboTT.SelectedIndexChanged += delegate { if (txtSDT.Text.Trim() != "") TraCuu(); };
-
-            btnXem = UI.Btn(gb, "Xem lịch sử", 540, 22, 130, delegate { TraCuu(); });
-
-            lblKetQua = new Label();
-            lblKetQua.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-            lblKetQua.ForeColor = Theme.Success;
-            lblKetQua.UseMnemonic = false;
-            lblKetQua.Text = "Nhập số điện thoại đã dùng khi đặt hàng để xem lại các đơn của bạn.";
-            Controls.Add(lblKetQua);
-
-            lblInfo = new Label();
-            lblInfo.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-            lblInfo.ForeColor = Theme.Primary;
-            lblInfo.UseMnemonic = false;
-            Controls.Add(lblInfo);
-
-            lblTong = new Label();
-            lblTong.Font = new Font("Segoe UI", 11.5f, FontStyle.Bold);
-            lblTong.ForeColor = Theme.PrimaryDark;
-            lblTong.UseMnemonic = false;
-            Controls.Add(lblTong);
-
-            dgvDon = UI.Grid(this, 0, 0, 100, 100);
-            dgvDon.Anchor = AnchorStyles.Top | AnchorStyles.Left;   // vị trí/kích thước do BoCuc() đặt
-            dgvCT = UI.Grid(this, 0, 0, 100, 100);
-            dgvCT.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            dgvDon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dgvCT.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
-
-            btnDong = UI.Btn(this, "Đóng", 0, 0, 100, delegate { this.Close(); });
-        }
-
-        /// <summary>Căn lại bố cục theo kích thước form (form được Dock = Fill trong frmMain).</summary>
-        private void BoCuc()
-        {
-            if (lblTieuDe == null) return;
-            int le = 10, gap = 8;
-            int rong = Math.Max(500, this.ClientSize.Width - 2 * le);
-
-            lblTieuDe.SetBounds(le, 8, rong, 28);
-            gb.SetBounds(le, 42, rong, 62);
-
-            int cao1 = 24, cao2 = 26;   // chiều cao các dòng chữ
-            int danhCho = this.ClientSize.Height - gb.Bottom - gap * 6 - cao1 * 2 - cao2 - btnDong.Height;
-            if (danhCho < 200) danhCho = 200;
-            int caoDon = danhCho * 45 / 100;
-            int caoCT = danhCho - caoDon;
-
-            dgvDon.SetBounds(le, gb.Bottom + gap, rong, caoDon);
-            lblKetQua.SetBounds(le, dgvDon.Bottom + gap / 2, rong, cao1);
-            lblInfo.SetBounds(le, lblKetQua.Bottom, rong, cao1);
-            dgvCT.SetBounds(le, lblInfo.Bottom + gap / 2, rong, caoCT);
-            lblTong.SetBounds(le, dgvCT.Bottom + gap, rong, cao2);
-            btnDong.Left = le + rong - btnDong.Width;
-            btnDong.Top = lblTong.Bottom + gap;
-        }
-
         // ---------------------------------------------------------------- dữ liệu
         private void frmLichSuDonHang_Load(object sender, EventArgs e)
         {
-            BoCuc();
             dgvDon.SelectionChanged += delegate { HienChiTiet(); };
 
             // vừa đặt hàng xong trong phiên này thì điền sẵn số điện thoại và tra luôn
